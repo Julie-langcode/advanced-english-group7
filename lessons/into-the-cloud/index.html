@@ -1,81 +1,611 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>Advanced English · Group 7</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=202612121000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Into the Cloud · Advanced English · Group 7</title>
+<style>
+:root{--ink:#1c2733;--main:#1f3d5a;--acc:#3c6e91;--soft:#eef4f9;--line:#d5e1ec;--ok:#2f7d4f;--warn:#a15c12;--bad:#b23b3b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f6f8fb;line-height:1.55;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.top{background:var(--main);color:#fff;padding:18px 0 20px}
+header.top a{color:#cfe2f2;text-decoration:none;font-size:.9rem}
+header.top h1{margin:8px 0 4px;font-size:1.9rem;line-height:1.2}
+header.top .sub{opacity:.92}
+header.top .links{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+header.top .links a{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;color:#fff}
+nav.stages{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+nav.stages .row{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:860px;margin:0 auto}
+nav.stages a{flex:0 0 auto;text-decoration:none;color:var(--main);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.83rem;white-space:nowrap;background:#fff}
+nav.stages a.done{background:var(--soft);border-color:var(--acc)}
+nav.stages a.done::after{content:" ✓";color:var(--ok)}
+.bar{height:4px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin:18px 0;scroll-margin-top:64px}
+.card h2{margin:0 0 4px;color:var(--main);font-size:1.3rem}
+.card h2 .n{display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--main);color:#fff;font-size:.9rem;margin-right:6px}
+.meta{color:#5b6b7a;font-size:.88rem;margin-bottom:10px}
+.task{margin:14px 0 6px;font-weight:600}
+.hint{color:#5b6b7a;font-size:.88rem;margin:2px 0 8px}
+label.f{display:block;margin:10px 0 4px;font-weight:600}
+input[type=text],textarea,select{font:inherit;color:inherit;border:1px solid #b9c9d8;border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+textarea{min-height:84px;resize:vertical}
+textarea.big{min-height:230px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+ol.gaps{padding-left:1.4em;margin:6px 0}
+ol.gaps li{margin:8px 0}
+input.gap{display:inline-block;width:9.5em;padding:3px 6px;margin:0 4px;border:none;border-bottom:2px solid var(--acc);border-radius:4px 4px 0 0;background:var(--soft)}
+.opts label{display:block;margin:6px 0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opts label:hover{background:var(--soft)}
+.opts input{margin-right:8px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.roles label{margin:0}
+.rolebox{display:none;background:var(--soft);border-left:4px solid var(--acc);padding:10px 12px;border-radius:6px;margin:10px 0}
+.rolebox.show{display:block}
+table.lex{width:100%;border-collapse:collapse;margin-top:6px}
+table.lex td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.lex td:first-child{font-weight:600;width:55%}
+.groups{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.groups span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;color:var(--main);font-weight:600}
+ol.fix{padding-left:1.4em}
+ol.fix li{margin:12px 0}
+ol.fix .orig{font-style:italic;margin-bottom:4px}
+.wc{font-size:.9rem;margin-top:4px;font-weight:600}
+.wc.low{color:var(--warn)} .wc.good{color:var(--ok)} .wc.high{color:var(--bad)}
+.note{background:#fff8ec;border:1px solid #f0dcb8;border-radius:8px;padding:8px 12px;font-size:.92rem}
+.namecard{border-color:var(--acc);border-width:2px}
+.actions{position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(0,0,0,.05)}
+.actions .row{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.actions button{font:inherit;border-radius:8px;padding:7px 14px;border:1px solid var(--acc);background:#fff;color:var(--main);cursor:pointer}
+.actions button.primary{background:var(--main);border-color:var(--main);color:#fff;font-weight:600}
+.actions button:hover{filter:brightness(.95)}
+#status{flex:1 1 100%;font-size:.88rem;color:#5b6b7a}
+#status.ok{color:var(--ok)} #status.warn{color:var(--warn)} #status.bad{color:var(--bad)}
+footer{color:#7a8794;font-size:.85rem;text-align:center;padding:20px 0 30px}
+@media (max-width:600px){.roles{grid-template-columns:1fr}header.top h1{font-size:1.5rem}table.lex td:first-child{width:50%}}
+</style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="crumbs"><span id="org"></span><span>Online · twice a week</span></div>
-  <h1>Advanced <em>English</em></h1>
-  <p class="sum">Group 7 · Module 2. Open today’s lesson, write your name once, and do the tasks with us in class. Your answers are saved as you go.</p>
-  <div class="chips"><span class="chip">Outcomes Advanced, 2nd ed.</span><span class="chip">CEFR B2+ / C1</span><span class="chip" id="miro-chip"></span></div>
-  <div class="who"><label for="student-name">Your name</label><input id="student-name" placeholder="First name and surname" autocomplete="name"><span class="hint">Used in every lesson.</span></div>
-</div></header>
 
-<main><div class="wrap">
-  <div id="modules"></div>
-
-  <section class="sec" id="grade">
-    <div class="sec-head"><span class="no">§ 3</span><h2>How your grade works</h2><span class="meta">At least three marks of each type in every module</span></div>
-    <div class="grade">
-      <div><b>25%</b>Self-study: projects, presentations, prepared talks</div>
-      <div><b>25%</b>Written work: tests, paragraphs, essays, module test</div>
-      <div><b>20%</b>Oral work: discussions, debates, monologues</div>
-      <div><b>30%</b>Exam: reading, listening, grammar and vocabulary</div>
+<header class="top">
+  <div class="wrap">
+    <a href="../../">← Advanced English · Group 7</a>
+    <h1>Into the Cloud</h1>
+    <div class="sub">Unit 7 Science · TED talk by Uri Alon, <em>Why science demands a leap into the unknown</em> (15:32)</div>
+    <div class="links">
+      <a href="https://www.ted.com/talks/uri_alon_why_science_demands_a_leap_into_the_unknown" target="_blank" rel="noopener">▶ Watch on TED</a>
+      <a href="https://www.youtube.com/watch?v=F1U26PLiXjM" target="_blank" rel="noopener">▶ Watch on YouTube</a>
     </div>
+  </div>
+</header>
+
+<nav class="stages" aria-label="Lesson stages">
+  <div class="row">
+    <a href="#s1">1 Lead-in</a><a href="#s2">2 Part 1</a><a href="#s3">3 Part 2</a><a href="#s4">4 Part 3</a><a href="#s5">5 Part 4</a>
+    <a href="#s6">6 Part 5</a><a href="#s7">7 Lexicon</a><a href="#s8">8 Discussion</a><a href="#s9">9 Writing</a><a href="#s10">10 Feedback &amp; HW</a>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</nav>
+
+<main class="wrap">
+
+  <section class="card namecard">
+    <label class="f" for="studentName">Your name</label>
+    <input type="text" id="studentName" autocomplete="name" placeholder="First name + Surname (please write it the same way every time)">
+    <p class="hint">Your answers are saved on this device and sent to your teacher automatically. At the end of the lesson, press <strong>Send my work</strong>.</p>
   </section>
 
-  <section class="sec" id="how">
-    <div class="sec-head"><span class="no">§ 4</span><h2>How we work</h2></div>
-    <div class="rule"><ul>
-      <li><em>Book:</em> keep your Student’s Book and Workbook open in every class.</li>
-      <li><em>This site:</em> tasks and audio for each lesson. Type your answers right on the page; we check them together in class.</li>
-      <li><em>Breakout rooms:</em> cameras on in pair work, English only.</li>
-      <li><em>End of the lesson:</em> press <em>Send my work</em> so your teacher gets your answers.</li>
-    </ul></div>
+  <!-- 1 -->
+  <section class="card" id="s1" data-stage="1">
+    <h2><span class="n">1</span>Lead-in: from A to B</h2>
+    <div class="meta">5 min · pairs</div>
+    <p class="task">Draw the path you took from A (the start) to B (the result) in a recent project, essay or piece of research. Then describe it.</p>
+    <label class="f">What did your path look like? Was it a straight line?</label>
+    <textarea data-q="li_path" data-label="Lead-in: What did your path from A to B look like?"></textarea>
+    <label class="f">Where on the path did you feel stuck, and how did you feel?</label>
+    <textarea data-q="li_stuck" data-label="Lead-in: Where did you feel stuck, and how did you feel?"></textarea>
   </section>
-</div></main>
 
-<footer><div class="wrap"><span>HSE University · Philology · Advanced English, Group 7</span><span>Answers are saved in your browser.</span></div></footer>
+  <!-- 2 -->
+  <section class="card" id="s2" data-stage="2">
+    <h2><span class="n">2</span>Part 1</h2>
+    <div class="meta">8 min · 0:00 – 2:08</div>
+    <p class="task">Before you watch: the title is <em>Why science demands a leap into the unknown</em>. What do you think the “leap” is?</p>
+    <textarea data-q="p1_predict" data-label="Part 1: Prediction: what is the leap?"></textarea>
+    <p class="task">Watch. What problem did Alon have as a student, and what helped him?</p>
+    <textarea data-q="p1_gist" data-label="Part 1: What problem did Alon have, and what helped him?"></textarea>
+    <p class="task">Complete the summary with one word in each gap.</p>
+    <ol class="gaps" data-set="p1"></ol>
+  </section>
 
-<script src="assets/config.js?v=202612121000"></script>
-<script src="assets/course.js?v=202612121000"></script>
+  <!-- 3 -->
+  <section class="card" id="s3" data-stage="3">
+    <h2><span class="n">3</span>Part 2: two schemas</h2>
+    <div class="meta">12 min · 2:08 – 6:30</div>
+    <p class="task">Pause: Alon is about to show a different schema. What do you think it will look like?</p>
+    <textarea data-q="p2_predict" data-label="Part 2: Prediction: what will the new schema look like?"></textarea>
+    <p class="task">Redraw both schemas from the board in your notebook. Then describe them here.</p>
+    <label class="f">Schema 1: what students are usually taught</label>
+    <textarea data-q="p2_schema1" data-label="Part 2: Describe schema 1"></textarea>
+    <label class="f">Schema 2: what happens between A and B? What is C?</label>
+    <textarea data-q="p2_schema2" data-label="Part 2: Describe schema 2 (the cloud, C)"></textarea>
+    <p class="task">Complete the summary with one word in each gap.</p>
+    <ol class="gaps" data-set="p2"></ol>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="s4" data-stage="4">
+    <h2><span class="n">4</span>Part 3 + “Yes, but” vs “Yes, and”</h2>
+    <div class="meta">12 min · 6:30 – 9:02</div>
+    <p class="task">Complete the summary with one word in each gap.</p>
+    <ol class="gaps" data-set="p3"></ol>
+    <p class="task">Game: plan an event with your partner. Round 1: start every reply with “Yes, but…”. Round 2: start every reply with “Yes, and…”.</p>
+    <div class="opts" data-q="p3_game" data-type="radio" data-label="Part 3 game: Which round gave you a better plan?">
+      <label><input type="radio" name="p3_game" value="Yes, but">Round 1 (“Yes, but…”) gave us a better plan</label>
+      <label><input type="radio" name="p3_game" value="Yes, and">Round 2 (“Yes, and…”) gave us a better plan</label>
+      <label><input type="radio" name="p3_game" value="No difference">There was no real difference</label>
+    </div>
+    <label class="f">How did each round feel? Write one sentence about each.</label>
+    <textarea data-q="p3_feel" data-label="Part 3 game: How did each round feel?"></textarea>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="s5" data-stage="5">
+    <h2><span class="n">5</span>Part 4: two roles</h2>
+    <div class="meta">8 min · 9:02 – 12:22</div>
+    <p class="task">Choose your role and take notes while you watch.</p>
+    <div class="opts roles" data-q="p4_role" data-type="radio" data-label="Part 4: Role">
+      <label><input type="radio" name="p4_role" value="A">Role A: the discovery</label>
+      <label><input type="radio" name="p4_role" value="B">Role B: the culture of science</label>
+    </div>
+    <div class="rolebox" id="roleA"><strong>Role A.</strong> Listen for: what Alon and his student were trying to understand, what got in the way, and what finally “clicked”.</div>
+    <div class="rolebox" id="roleB"><strong>Role B.</strong> Listen for: what Alon says about the culture of science, how scientists can support each other, and the idea he takes from Evelyn Fox Keller.</div>
+    <label class="f">My notes</label>
+    <textarea data-q="p4_notes" data-label="Part 4: My notes (my role)"></textarea>
+    <label class="f">What did your partner tell you? One key idea</label>
+    <textarea data-q="p4_share" data-label="Part 4: Partner's key idea"></textarea>
+    <p class="task">Complete sentences 1–7 with one word in each gap.</p>
+    <ol class="gaps" data-set="p4"></ol>
+  </section>
+
+  <!-- 6 -->
+  <section class="card" id="s6" data-stage="6">
+    <h2><span class="n">6</span>Part 5: “Scooped again”</h2>
+    <div class="meta">6 min · 12:22 – 15:32 · singing along is optional!</div>
+    <p class="task">Complete sentences 8–10 with one word in each gap.</p>
+    <ol class="gaps" data-set="p5" start="8"></ol>
+    <label class="f">Why do you think Alon ends his talk with a song? Did it work for you?</label>
+    <textarea data-q="p5_react" data-label="Part 5: Why does Alon end with a song? Did it work for you?"></textarea>
+  </section>
+
+  <!-- 7 -->
+  <section class="card" id="s7" data-stage="7">
+    <h2><span class="n">7</span>Cloud Lexicon</h2>
+    <div class="meta">7 min · pairs</div>
+    <p class="task">Sort the phrases into three groups.</p>
+    <div class="groups"><span>BEING STUCK</span><span>GETTING THROUGH</span><span>SUPPORTING OTHERS</span></div>
+    <table class="lex"><tbody id="lexBody"></tbody></table>
+    <label class="f">Add two more phrases you heard or know, and say which group they belong to.</label>
+    <textarea data-q="lx_more" data-label="Lexicon: two more phrases + group"></textarea>
+  </section>
+
+  <!-- 8 -->
+  <section class="card" id="s8" data-stage="8">
+    <h2><span class="n">8</span>Discussion</h2>
+    <div class="meta">8 min · groups of 3</div>
+    <p class="task">Choose three questions to discuss in your group.</p>
+    <div class="opts" data-q="disc_pick" data-type="check" data-label="Discussion: questions chosen">
+      <label><input type="checkbox" value="Q1">1. When were you last “in the cloud”, in your studies or anywhere else? How did you get out?</label>
+      <label><input type="checkbox" value="Q2">2. Did school teach you the A→B schema of learning? How did it affect you?</label>
+      <label><input type="checkbox" value="Q3">3. Alon says that naming the cloud makes it less frightening. Do you agree?</label>
+      <label><input type="checkbox" value="Q4">4. In group work, are you more of a “yes, but” or a “yes, and” person?</label>
+      <label><input type="checkbox" value="Q5">5. How could a university make the cloud less lonely for first-year students?</label>
+      <label><input type="checkbox" value="Q6">6. Is it ever right to say “yes, but”? When is criticism necessary?</label>
+    </div>
+    <label class="f">Our main ideas</label>
+    <textarea data-q="disc_notes" data-label="Discussion: our main ideas"></textarea>
+  </section>
+
+  <!-- 9 -->
+  <section class="card" id="s9" data-stage="9">
+    <h2><span class="n">9</span>Writing: a paragraph in pairs</h2>
+    <div class="meta">10 min · 120–150 words</div>
+    <p class="task">Choose a topic.</p>
+    <div class="opts" data-q="w_topic" data-type="radio" data-label="Writing: topic">
+      <label><input type="radio" name="w_topic" value="A">Topic A: Getting stuck is an essential part of learning.</label>
+      <label><input type="radio" name="w_topic" value="B">Topic B: The emotional side of studying and research.</label>
+    </div>
+    <label class="f">Your partner's name</label>
+    <input type="text" data-q="w_partner" data-label="Writing: partner's name">
+    <label class="f">Your paragraph</label>
+    <p class="hint">Use at least two phrases from the Cloud Lexicon. Start with a clear topic sentence.</p>
+    <textarea class="big" data-q="w_para" id="w_para" data-label="Writing: paragraph (120-150 words)"></textarea>
+    <div class="wc" id="wc">0 words · aim for 120–150</div>
+  </section>
+
+  <!-- 10 -->
+  <section class="card" id="s10" data-stage="10">
+    <h2><span class="n">10</span>Peer feedback, corrections and homework</h2>
+    <div class="meta">4 min</div>
+    <p class="task">Read another pair's paragraph. Tick what they did well.</p>
+    <div class="opts" data-q="fb_check" data-type="check" data-label="Peer feedback: checklist">
+      <label><input type="checkbox" value="clear topic sentence">a clear topic sentence</label>
+      <label><input type="checkbox" value="2+ lexicon phrases">two or more phrases from the Cloud Lexicon</label>
+      <label><input type="checkbox" value="a real example">a real example</label>
+      <label><input type="checkbox" value="120-150 words">120–150 words</label>
+      <label><input type="checkbox" value="good linking">good linking between sentences</label>
+    </div>
+    <label class="f">One thing they could improve</label>
+    <textarea data-q="fb_comment" data-label="Peer feedback: one thing to improve"></textarea>
+
+    <p class="task">Correct the sentences. If a sentence is correct, write <em>correct</em>. If it is possible but could sound better, improve it.</p>
+    <ol class="fix" id="fixList"></ol>
+
+    <p class="task">Homework: a voice message, 1–2 minutes. Choose one option.</p>
+    <div class="opts" data-q="hw_option" data-type="radio" data-label="Homework: option">
+      <label><input type="radio" name="hw_option" value="1">Option 1: Tell the story of a time you were “in the cloud”. What got you through?</label>
+      <label><input type="radio" name="hw_option" value="2">Option 2: Do you agree that getting stuck is an essential part of learning? Give reasons and examples.</label>
+    </div>
+    <label class="f">My plan: key points and phrases I will use</label>
+    <textarea data-q="hw_plan" data-label="Homework: my plan"></textarea>
+  </section>
+
+</main>
+
+<div class="actions">
+  <div class="row">
+    <button type="button" class="primary" id="btnSend">Send my work</button>
+    <button type="button" id="btnCopy">Copy</button>
+    <button type="button" id="btnDown">Download (.txt)</button>
+    <button type="button" id="btnClear">Clear</button>
+    <div id="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<footer>Advanced English · Group 7 · Into the Cloud</footer>
+
 <script>
 (function () {
-  var CFG = window.SITE_CONFIG || {}, C = window.COURSE || { lessons: [] };
-  document.getElementById('org').textContent = CFG.org || '';
-  var chip = document.getElementById('miro-chip');
-  if (CFG.miroBoard) chip.innerHTML = '<a href="' + CFG.miroBoard + '" target="_blank" rel="noopener">Our Miro board ↗</a>'; else chip.hidden = true;
-  var box = document.getElementById('modules');
-  var TAGS = { ready: 'Open', review: 'Review', done: 'Completed', soon: 'Coming soon' };
-  (C.modules || [{ name: C.module || 'Lessons', lessons: C.lessons || [] }]).forEach(function (m, i) {
-    var sec = document.createElement('section');
-    sec.className = 'sec' + (m.state === 'completed' ? ' past' : ''); sec.id = 'module-' + (m.id || i + 1);
-    sec.innerHTML = '<div class="sec-head"><span class="no">§ ' + (i + 1) + '</span><h2>' + m.name + (m.state === 'completed' ? ' · completed' : ' lessons') +
-      '</h2><span class="meta">' + (m.meta || (m.lessons.length + ' lessons · ' + C.book)) + '</span></div><ol class="lessons"></ol>';
-    var list = sec.querySelector('ol');
-    m.lessons.forEach(function (l) {
-      var li = document.createElement('li');
-      var inner = '<span class="num">' + l.n + '</span><span class="title">' + l.title + '</span>' +
-        '<span class="tag' + (l.status === 'done' ? ' done' : '') + '">' + (TAGS[l.status] || '') + '</span>' +
-        '<span class="topic">' + l.topic + ' · <span class="mono" style="font-size:13px">' + l.pages + '</span></span>';
-      var open = (l.status === 'ready' || l.status === 'review') && l.slug;
-      li.innerHTML = open ? '<a href="lessons/' + l.slug + '/">' + inner + '</a>' : '<div class="soon' + (l.status === 'done' ? ' done' : '') + '">' + inner + '</div>';
-      list.appendChild(li);
+  'use strict';
+
+  var CLOUD_URL = 'https://script.google.com/macros/s/AKfycbwtwafbZ5caAZG0WpVsT6-y5YMf0lqnOT_uvxg31cFi1QCeJp6E4k0nTN4vLtyH6QJd1Q/exec';
+
+  var LESSON = 'into-the-cloud';
+  var GROUP = 'Group 7';
+  var PFX = 'ae7:into-the-cloud:';
+  var NAME_KEY = 'ae7:name';
+  var AUTO_MS = 15000;
+
+  var SET_NAMES = { p1: 'Part 1', p2: 'Part 2', p3: 'Part 3', p4: 'Parts 4-5', p5: 'Parts 4-5' };
+
+  var GAPS = {
+    p1: [
+      'As a PhD student, Alon felt completely ___ in his research.',
+      'Every direction he tried seemed to lead to a dead ___.',
+      'He could not make ___ of his results.',
+      'He began to feel ___, as if he was not good enough for science.',
+      'He even wondered whether he was really ___ for research.',
+      'In improv theatre, actors sometimes fail ___ on stage.',
+      'But the other actors ___ them on and supported them.'
+    ],
+    p2: [
+      'The usual schema is supposed to ___ students straight from question A to answer B.',
+      'Alon thinks a different schema is much ___ for young researchers.',
+      'With the A\u2192B schema, students are ___ to blame themselves when things go wrong.',
+      'In the cloud, you can feel ___ lost.',
+      'The cloud can bring a ___ amount of doubt and frustration.',
+      'It can feel as if the ground has been ___ out from under your feet.',
+      'Uncertainty is ___ in research; it is not a sign of failure.',
+      'Very often, the new answer C is much more ___ than B.'
+    ],
+    p3: [
+      'If you know that the cloud exists, you have a better ___ of getting through it.',
+      'Giving the cloud a name ___ it and makes it less frightening.',
+      'Getting stuck is a normal ___ on the way to discovery.',
+      'Saying \u201cYes, but\u2026\u201d ___ the conversation and blocks new ideas.',
+      "Saying \u201cYes, and\u2026\u201d means ___ on your partner's idea.",
+      '\u201cYes, and\u2026\u201d ___ the inner critic and keeps ideas coming.'
+    ],
+    p4: [
+      'Alon and his student set ___ to understand the networks inside cells.',
+      'These networks looked incredibly ___ and confusing.',
+      'But a ___ of simple patterns kept appearing again and again.',
+      'One day, a new idea came into his ___.',
+      'Suddenly, everything ___ into place.',
+      'A scientist is not just an observer but an active ___ in the story.',
+      'Support from other people helps researchers get ___ the cloud.'
+    ],
+    p5: [
+      'Being ___ means that someone publishes your discovery before you do.',
+      'Singing together, everyone in the room felt ___.',
+      'Science lets us catch a ___ of the unknown.'
+    ]
+  };
+
+  var LEX = [
+    'hit a dead end', 'cheer someone on', 'find a way through', 'go round in circles',
+    "build on someone's idea", 'things click into place', 'feel utterly lost', 'say \u201cyes, and\u2026\u201d',
+    'make sense of something', 'get stuck', "have someone's back", 'persevere'
+  ];
+  var LEX_GROUPS = ['BEING STUCK', 'GETTING THROUGH', 'SUPPORTING OTHERS'];
+
+  var FIX = [
+    'I was completely stucked with my essay last term.',
+    'My friends supported me to finish the project.',
+    'There is no direct way from A to B in research.',
+    'Getting stuck is a normal part of learning.',
+    'Another team published the results earlier than him.'
+  ];
+
+  // ---------- helpers ----------
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
-    box.appendChild(sec);
+  }
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function now() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+  // ---------- build generated tasks ----------
+  $$('ol.gaps[data-set]').forEach(function (ol) {
+    var set = ol.getAttribute('data-set');
+    var start = parseInt(ol.getAttribute('start') || '1', 10);
+    (GAPS[set] || []).forEach(function (s, i) {
+      var n = start + i;
+      var parts = s.split('___');
+      var li = document.createElement('li');
+      li.innerHTML = esc(parts[0]) +
+        '<input type="text" class="gap" autocomplete="off" spellcheck="false" data-q="' + set + '_' + n +
+        '" data-label="' + esc(SET_NAMES[set] + ' gap ' + n + ': ' + s) + '">' + esc(parts[1] || '');
+      ol.appendChild(li);
+    });
   });
-  var n = document.getElementById('student-name');
-  try { n.value = localStorage.getItem('ae7:name') || ''; } catch (e) {}
-  n.addEventListener('input', function () { try { localStorage.setItem('ae7:name', n.value); } catch (e) {} });
+
+  var lexBody = $('#lexBody');
+  LEX.forEach(function (p, i) {
+    var tr = document.createElement('tr');
+    var opts = '<option value="">choose a group</option>' + LEX_GROUPS.map(function (g) {
+      return '<option value="' + esc(g) + '">' + esc(g) + '</option>';
+    }).join('');
+    tr.innerHTML = '<td>' + esc(p) + '</td><td><select data-q="lx_' + (i + 1) + '" data-label="' +
+      esc('Lexicon: ' + p) + '">' + opts + '</select></td>';
+    lexBody.appendChild(tr);
+  });
+
+  var fixList = $('#fixList');
+  FIX.forEach(function (s, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<div class="orig">' + esc(s) + '</div><input type="text" autocomplete="off" data-q="fix_' + (i + 1) +
+      '" data-label="' + esc('Correction ' + (i + 1) + ': ' + s) + '" placeholder="Your correction">';
+    fixList.appendChild(li);
+  });
+
+  // ---------- fields ----------
+  var FIELDS = $$('[data-q]');
+  var nameEl = $('#studentName');
+
+  function getVal(el) {
+    var t = el.getAttribute('data-type');
+    if (t === 'radio') { var c = $('input:checked', el); return c ? c.value : ''; }
+    if (t === 'check') { return $$('input:checked', el).map(function (x) { return x.value; }).join('; '); }
+    return el.value.trim() ? el.value : '';
+  }
+  function setVal(el, v) {
+    var t = el.getAttribute('data-type');
+    if (t === 'radio') { $$('input', el).forEach(function (x) { x.checked = (x.value === v); }); return; }
+    if (t === 'check') {
+      var a = v ? v.split('; ') : [];
+      $$('input', el).forEach(function (x) { x.checked = a.indexOf(x.value) > -1; });
+      return;
+    }
+    el.value = v || '';
+  }
+  function nameVal() { return nameEl.value.trim(); }
+
+  // load saved answers
+  nameEl.value = read(NAME_KEY) || '';
+  FIELDS.forEach(function (el) {
+    var v = read(PFX + el.getAttribute('data-q'));
+    if (v !== null) setVal(el, v);
+  });
+
+  // ---------- UI updates ----------
+  function progress() {
+    var filled = FIELDS.filter(function (el) { return !!getVal(el); }).length;
+    return { filled: filled, total: FIELDS.length, text: filled + '/' + FIELDS.length };
+  }
+  function wordCount(s) { var m = String(s).trim().match(/\S+/g); return m ? m.length : 0; }
+
+  function updateUI() {
+    var p = progress();
+    $('#barFill').style.width = Math.round(p.filled / p.total * 100) + '%';
+    $$('section[data-stage]').forEach(function (sec) {
+      var f = $$('[data-q]', sec);
+      var done = f.length && f.every(function (el) { return !!getVal(el); });
+      var link = $('nav.stages a[href="#' + sec.id + '"]');
+      if (link) link.classList.toggle('done', !!done);
+    });
+    var role = getVal($('[data-q="p4_role"]'));
+    $('#roleA').classList.toggle('show', role === 'A');
+    $('#roleB').classList.toggle('show', role === 'B');
+    var n = wordCount($('#w_para').value);
+    var wc = $('#wc');
+    wc.textContent = n + (n === 1 ? ' word' : ' words') + ' \u00b7 aim for 120\u2013150';
+    wc.className = 'wc ' + (n === 0 ? '' : n < 120 ? 'low' : n <= 150 ? 'good' : 'high');
+  }
+
+  function status(msg, cls) {
+    var s = $('#status');
+    s.textContent = msg;
+    s.className = cls || '';
+  }
+
+  // ---------- sending ----------
+  var timer = null, dirty = false, sending = false, pending = false;
+
+  function configured() {
+    return CLOUD_URL.indexOf('https://script.google.com/') === 0 && /\/exec$/.test(CLOUD_URL);
+  }
+
+  function payload() {
+    var answers = {}, labels = {}, order = [];
+    FIELDS.forEach(function (el) {
+      var id = el.getAttribute('data-q');
+      order.push(id);
+      labels[id] = el.getAttribute('data-label') || id;
+      var v = getVal(el);
+      if (v) answers[id] = v;
+    });
+    return {
+      lesson: LESSON, name: nameVal(), group: GROUP,
+      answers: answers, labels: labels, order: order,
+      progress: progress().text, page: location.href, sentAt: new Date().toISOString()
+    };
+  }
+
+  function schedule() {
+    dirty = true;
+    clearTimeout(timer);
+    if (!configured()) return;
+    if (!nameVal()) { status('Please type your name at the top so that your work can be sent.', 'warn'); return; }
+    status('Saved on this device. Sending to your teacher in a few seconds\u2026', '');
+    timer = setTimeout(function () { send(false); }, AUTO_MS);
+  }
+
+  function send(manual) {
+    clearTimeout(timer); timer = null;
+    if (!configured()) { status('Sending is not set up yet. Use Copy or Download to keep your work.', 'warn'); return; }
+    if (!nameVal()) {
+      status('Please type your name at the top so that your work can be sent.', 'warn');
+      if (manual) nameEl.focus();
+      return;
+    }
+    if (sending) { pending = true; return; }
+    sending = true; dirty = false;
+    status('Sending\u2026', '');
+    var body = JSON.stringify(payload());
+
+    fetch(CLOUD_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow' })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var j = null;
+        try { j = JSON.parse(t); } catch (e) {}
+        if (j && j.ok) status("Saved to your teacher's table \u2713 (" + now() + ')', 'ok');
+        else if (j && !j.ok) { dirty = true; status('The table did not accept your work (' + (j.error || 'unknown error') + '). Press Send my work again or tell your teacher.', 'bad'); }
+        else status('Sent \u2713 (' + now() + ')', 'ok');
+      })
+      .catch(function () {
+        return fetch(CLOUD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+          .then(function () { status('Sent \u2713 (' + now() + ')', 'ok'); })
+          .catch(function () {
+            dirty = true;
+            status('Could not send. Check your internet connection and press Send my work again. Your answers are kept on this device.', 'bad');
+          });
+      })
+      .then(function () {
+        sending = false;
+        if (pending) { pending = false; send(false); }
+      });
+  }
+
+  function beacon() {
+    if (!dirty || !configured() || !nameVal() || !navigator.sendBeacon) return;
+    try {
+      var ok = navigator.sendBeacon(CLOUD_URL, new Blob([JSON.stringify(payload())], { type: 'text/plain;charset=utf-8' }));
+      if (ok) { dirty = false; clearTimeout(timer); }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') beacon(); });
+  window.addEventListener('pagehide', beacon);
+
+  // ---------- events ----------
+  function onChange(e) {
+    var t = e.target;
+    if (t === nameEl) {
+      store(NAME_KEY, nameEl.value.trim() ? nameEl.value.trim() : null);
+      schedule();
+      return;
+    }
+    var el = t.closest ? t.closest('[data-q]') : null;
+    if (!el) return;
+
+    if (el.getAttribute('data-q') === 'disc_pick' && t.checked && $$('input:checked', el).length > 3) {
+      t.checked = false;
+      status('Choose three questions only.', 'warn');
+      return;
+    }
+    var v = getVal(el);
+    store(PFX + el.getAttribute('data-q'), v ? v : null);
+    updateUI();
+    schedule();
+  }
+  document.addEventListener('input', onChange);
+  document.addEventListener('change', onChange);
+
+  // ---------- buttons ----------
+  function asText() {
+    var p = payload();
+    var lines = ['Into the Cloud \u2014 ' + GROUP, 'Name: ' + (p.name || '\u2014'), 'Date: ' + new Date().toLocaleString(), 'Progress: ' + p.progress, ''];
+    FIELDS.forEach(function (el) {
+      var id = el.getAttribute('data-q');
+      lines.push(el.getAttribute('data-label'));
+      lines.push('\u2192 ' + (p.answers[id] || '\u2014'));
+      lines.push('');
+    });
+    return lines.join('\n');
+  }
+
+  $('#btnSend').addEventListener('click', function () { send(true); });
+
+  $('#btnCopy').addEventListener('click', function () {
+    var txt = asText();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); status('Copied \u2713', 'ok'); } catch (e) { status('Could not copy. Use Download instead.', 'bad'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { status('Copied \u2713', 'ok'); }, fallback);
+    } else fallback();
+  });
+
+  $('#btnDown').addEventListener('click', function () {
+    var blob = new Blob([asText()], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    var slug = (nameVal() || 'my-answers').toLowerCase().replace(/[^a-z0-9\u0430-\u044f\u0451]+/gi, '-').replace(/^-|-$/g, '');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'into-the-cloud-' + slug + '.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  $('#btnClear').addEventListener('click', function () {
+    if (!confirm('Clear all your answers on this page? Your name will stay.')) return;
+    FIELDS.forEach(function (el) { setVal(el, ''); store(PFX + el.getAttribute('data-q'), null); });
+    clearTimeout(timer); dirty = false;
+    updateUI();
+    status('Answers cleared on this device.', '');
+  });
+
+  // ---------- start ----------
+  updateUI();
+  if (!configured()) status('Sending is not set up yet. Use Copy or Download to keep your work.', 'warn');
+  else if (!nameVal()) status('Please type your name at the top so that your work can be sent.', 'warn');
+  else status('Your answers are saved on this device and sent to your teacher automatically.', '');
 })();
 </script>
 </body>
 </html>
+```
+
+## Что дальше: шаги 3–5 без изменений
+
+**Шаг 3. `assets/course.js`.** Дописать одну строку в конец списка уроков модуля 2, файл целиком **не заменять**:
+```
+{ n: 10, title: 'Into the Cloud', topic: 'Science · TED talk by Uri Alon', pages: 'TED video', status: 'ready', slug: 'into-the-cloud' },
