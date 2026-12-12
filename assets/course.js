@@ -27,7 +27,8 @@ window.COURSE = {
           pages: 'KU News, Nov 2025' },
         { n: 9, slug: '09-conflict-arguments', status: 'ready',
           title: 'Conflict: clear the air', topic: 'Arguments and discussions · two arguments (Audio 17) · defending and excusing · wish and if only',
-          pages: 'SB pp. 50–53' }
+          pages: 'SB pp. 50–53' }, 
+         { n: 10, title: 'Into the Cloud', topic: 'Science · TED talk by Uri Alon', pages: 'TED video', status: 'ready', slug: 'into-the-cloud' }
       ] },
     { id: 1, name: 'Module 1', state: 'completed', meta: 'Lessons stay open for review',
       lessons: [
