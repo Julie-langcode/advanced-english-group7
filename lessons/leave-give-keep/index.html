@@ -1,1 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave it · Give it · Keep it — New Year &amp; Christmas</title>
+<style>
+:root{--pine:#0d3a2b;--pine2:#145239;--red:#b3202a;--red2:#8c1620;--gold:#d8a838;--gold2:#f6dc95;--paper:#fffdf7;--ink:#1e2a23;--muted:#5e6b63;--line:#eadfc6;--a:#b3202a;--b:#1d7a4c;--c:#c28a12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 15% -10%,#1f6b4d,transparent 60%),radial-gradient(900px 500px at 100% 10%,#4a1419,transparent 55%),var(--pine);background-attachment:fixed;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 16px 70px}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+
+/* garland + nav */
+.garland{display:flex;justify-content:space-around;margin:0;padding:0 8px;list-style:none;height:34px;position:relative;z-index:3}
+.garland:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-bottom:2px solid rgba(0,0,0,.55);border-radius:0 0 50% 50%/0 0 100% 100%}
+.garland li{width:11px;height:17px;border-radius:50% 50% 45% 45%;margin-top:14px;position:relative;background:var(--bl);box-shadow:0 2px 14px 3px var(--bl);animation:tw 1.6s ease-in-out infinite alternate}
+.garland li:before{content:"";position:absolute;top:-4px;left:2px;width:7px;height:5px;background:#2a2a2a;border-radius:2px}
+.garland li:nth-child(4n+1){--bl:#ff4d4d}.garland li:nth-child(4n+2){--bl:#ffd24d}.garland li:nth-child(4n+3){--bl:#5fd3ff}.garland li:nth-child(4n){--bl:#6dff8a}
+.garland li:nth-child(2n){animation-delay:.8s}.garland li:nth-child(3n){animation-delay:.4s}
+@keyframes tw{from{opacity:1}to{opacity:.35;box-shadow:none}}
+.nav{position:sticky;top:0;z-index:20;background:rgba(10,46,34,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(246,220,149,.25)}
+.navin{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.nav a{color:#f3efe2;text-decoration:none;padding:6px 11px;border-radius:999px;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.nav a.on{background:var(--red);color:#fff}
+.nav .brand{font-family:Georgia,serif;font-weight:700;color:var(--gold2);margin-right:6px}
+#saved{color:#9fe0b4;font-size:13px;margin-left:auto;opacity:0;transition:opacity .3s}
+#saved.on{opacity:1}
+.iconb{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;margin-left:6px}
+
+/* hero */
+.hero{text-align:center;color:#fff;padding:26px 10px 6px}
+.hero .kick{letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-size:13px}
+.hero h1{font:italic 700 clamp(34px,6vw,58px)/1.1 Georgia,serif;margin:8px 0;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#dfe9e2;max-width:680px;margin:6px auto}
+.back{display:inline-block;margin-top:8px;color:var(--gold2);font-size:14px}
+
+/* cards */
+.card{background:var(--paper);border-radius:16px;padding:20px 22px;margin:18px 0;box-shadow:0 10px 30px rgba(0,0,0,.28);position:relative}
+.card h2{font-size:22px;margin:0 0 10px;color:var(--red2)}
+.card h3{font-size:18px;margin:14px 0 6px;color:var(--pine2)}
+.card.ribbon:before{content:"";position:absolute;top:-1px;right:26px;width:30px;height:42px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.step h2{display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#3b2a00;font:700 16px Georgia,serif;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.hint{color:var(--muted);font-size:14px;margin:6px 0}
+.f{display:block;margin:10px 0}
+.f span{display:block;font-weight:600;font-size:14.5px;margin-bottom:4px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;border:1px solid #d9ccb0;border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.btn{display:inline-block;background:var(--red);color:#fff;border:none;border-radius:999px;padding:10px 18px;font:700 15px "Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 var(--red2)}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.gold{background:var(--gold);color:#3b2a00;box-shadow:0 3px 0 #a37b1d}
+.btn.green{background:var(--b);box-shadow:0 3px 0 #11583a}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #cdbf9f;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 16px}
+.sendbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#f6efdc;border:1px dashed #d4c49c;border-radius:12px;padding:12px 14px;margin-top:14px}
+.sendbar .hint{margin:0}
+.sst{color:#1d5a37;font-weight:700;font-size:14px}
+
+/* ornaments */
+.orns{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:10px}
+.orn{display:block;text-decoration:none;text-align:center;color:var(--ink);padding:8px 6px 14px;border-radius:14px}
+.orn:hover .ball{transform:rotate(-6deg) scale(1.04)}
+.ball{width:118px;height:118px;border-radius:50%;margin:26px auto 10px;position:relative;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),transparent 24%),radial-gradient(circle at 50% 50%,var(--col),#00000055 140%);box-shadow:0 10px 24px rgba(0,0,0,.25);display:grid;place-items:center;color:#fff;font:700 40px Georgia,serif;transition:transform .3s;transform-origin:50% -20px}
+.ball:before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:26px;height:16px;background:linear-gradient(#e9d48a,#9c7a24);border-radius:4px}
+.ball:after{content:"";position:absolute;top:-30px;left:50%;width:2px;height:16px;background:#9c7a24}
+.ball small{position:absolute;bottom:22px;font:700 11px Arial,sans-serif;letter-spacing:.2em}
+.orn b{display:block;font-family:Georgia,serif;font-size:17px}
+.orn i{color:var(--muted);font-size:14px}
+
+/* lesson map */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;padding:7px 0;border-bottom:1px dotted #d9ccb0}
+.tl time{flex:0 0 70px;font-weight:700;color:var(--red2)}
+.tl a{text-decoration:none;border-bottom:1px solid #d9ccb0}
+
+/* group band */
+.band{color:#fff;border-radius:18px;padding:22px 24px;margin:18px 0;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(0,0,0,.28)),var(--col);box-shadow:0 10px 30px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.band:after{content:"❄";position:absolute;right:18px;top:-6px;font-size:120px;opacity:.12}
+.band .tag{letter-spacing:.22em;text-transform:uppercase;font-size:12.5px;color:var(--gold2)}
+.band h1{margin:4px 0;font-size:clamp(24px,4vw,34px)}
+.band .q{font-family:Georgia,serif;font-style:italic;font-size:18px;margin:8px 0 0}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+
+/* timer */
+.timer{position:sticky;top:54px;z-index:8;background:#fff8e6;border:2px solid var(--gold);border-radius:14px;padding:10px 12px;margin:14px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tsteps{display:flex;gap:3px}
+.tsteps span{background:#f1e6c8;border-radius:6px;padding:4px 6px;font-size:12px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tsteps span.now{background:var(--red);color:#fff;font-weight:700}
+.tsteps span.done{background:#cfe7d6;color:#40624d;text-decoration:line-through}
+.tctl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.tctl b{font:700 24px Georgia,serif;min-width:90px;color:var(--red2)}
+.tctl .btn{padding:6px 14px;font-size:14px}
+.tprog{height:6px;background:#eadfc6;border-radius:3px;margin-top:8px;overflow:hidden}
+.tprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--gold),var(--red))}
+
+/* vox cards */
+.vhead{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
+.vhead h3{margin:0}
+.pill{background:var(--pine2);color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px}
+.voxgrid{columns:2 300px;column-gap:14px}
+.vox{break-inside:avoid;background:#fff;border:1px solid var(--line);border-left:4px solid var(--col,#b3202a);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.vox p{font-family:Georgia,serif;margin:0 0 6px;font-size:15.5px}
+.vox .who{font-size:12.5px;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+.vf{display:flex;gap:6px;margin-top:8px}
+.vf select{flex:1;padding:6px 8px;font-size:14px}
+.pk{border:1px solid #d9ccb0;background:#fff;border-radius:8px;cursor:pointer;font-size:16px;width:38px;filter:grayscale(1);opacity:.55}
+.pk.on{filter:none;opacity:1;background:#fff1c9;border-color:var(--gold)}
+
+/* summary bars */
+.sumwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;background:#f6efdc;border-radius:12px;padding:12px 14px;margin-top:10px}
+.sum h4{margin:0 0 6px;color:var(--pine2)}
+.br{display:grid;grid-template-columns:150px 1fr 26px;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}
+.track{background:#e7dcc0;border-radius:7px;height:14px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:7px;transition:width .4s}
+
+/* magazine image */
+.mag{margin:0 0 10px}
+.mag .scroll{max-height:720px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mag img{display:block;width:100%}
+.mag figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.noimgmsg{display:none;background:#fff1c9;border:1px dashed var(--gold);border-radius:10px;padding:10px 12px}
+.mag.noimg .scroll,.mag.noimg figcaption{display:none}
+.mag.noimg .noimgmsg{display:block}
+table.maptab{width:100%;border-collapse:collapse;margin-top:8px}
+.maptab th,.maptab td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:middle}
+.maptab th{font-size:13px;color:var(--muted)}
+.maptab input.nr{width:80px}
+
+/* picks */
+.pickbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.pickbox h4{margin:0 0 6px}
+blockquote{margin:6px 0;padding:8px 12px;background:#fbf6e8;border-left:3px solid var(--gold);border-radius:6px;font-family:Georgia,serif}
+blockquote cite{display:block;font:700 12px Arial,sans-serif;letter-spacing:.1em;color:var(--muted);margin-top:4px;font-style:normal}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid #d9ccb0;background:#fff;border-radius:999px;padding:5px 11px;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+.chip.own{background:#9aa69f;border-color:#9aa69f}
+.lrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.lrow>b{color:var(--red2);font-family:Georgia,serif}
+.qwarn{color:var(--red);font-size:13.5px;font-weight:600;min-height:1em}
+
+/* grid / discussion / feedback / words */
+.gcard{border-left:5px solid var(--col);background:#fff;border-radius:12px;padding:6px 14px 10px;margin:12px 0}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.qcard h4{margin:0 0 4px}
+.err{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dotted #d9ccb0}
+.err s{color:var(--red2)}
+.ans{grid-column:1/-1;display:none;background:#e9f5ec;border-radius:8px;padding:6px 10px;color:#1d5a37}
+.ans.open{display:block}
+.radios label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.radios input{width:auto;margin-top:5px}
+.wc{display:inline-block;margin:4px 8px 4px 0;padding:4px 10px;border-radius:8px;font-size:14px}
+.wc.ok{background:#dff1e5;color:#1d5a37}.wc.no{background:#fbe3e3;color:#8c1620}
+.yw{background:#f4ecd8;border-radius:14px;padding:18px 20px;font-family:Georgia,serif;position:relative;border:1px solid #e2d4af}
+.ywq{font:700 12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);margin-bottom:6px}
+.yw p{font-size:17px;margin:0 0 8px}
+.ysig{font:700 12.5px Arial,sans-serif;letter-spacing:.12em}
+.foot{text-align:center;color:#cfe0d6;font-size:13px;margin-top:30px}
+.foot button{background:none;border:1px solid rgba(255,255,255,.3);color:#cfe0d6;border-radius:999px;padding:4px 12px;cursor:pointer;margin:4px}
+.nextnav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+
+/* presentation overlay */
+.show{position:fixed;inset:0;z-index:60;background:radial-gradient(900px 500px at 20% 0%,#1f6b4d,transparent 60%),var(--pine);color:#fff;display:flex;flex-direction:column;padding:28px 5vw}
+.show[hidden]{display:none}
+.show .sl{flex:1;overflow:auto;max-width:1000px;width:100%;margin:0 auto}
+.show .stag{letter-spacing:.25em;text-transform:uppercase;color:var(--gold2);font-size:14px}
+.show h2{font-size:clamp(28px,4.5vw,46px);margin:6px 0 16px;color:#fff}
+.show p,.show li{font-size:clamp(18px,2.2vw,24px)}
+.show .big{font-family:Georgia,serif;font-size:clamp(22px,3vw,34px)}
+.show blockquote{background:rgba(255,255,255,.08);color:#fff;font-size:clamp(17px,2vw,22px)}
+.show blockquote cite{color:var(--gold2)}
+.show .sumwrap{background:rgba(255,255,255,.08)}
+.show .sum h4{color:var(--gold2)}
+.show .br{grid-template-columns:200px 1fr 30px;font-size:16px}
+.snav{display:flex;align-items:center;justify-content:center;gap:14px;padding-top:10px}
+.snav button{background:var(--gold);border:none;border-radius:999px;padding:8px 18px;font-size:18px;cursor:pointer}
+#sclock{font:700 20px Georgia,serif;color:var(--gold2);min-width:70px;text-align:center}
+#sclock.over{color:#ff7b7b}
+.xbtn{position:absolute;top:14px;right:18px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);background:#1e2a23;color:#fff;padding:10px 18px;border-radius:999px;z-index:80;transition:transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:15px;max-width:92vw;text-align:center}
+#toast.on{transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){.br{grid-template-columns:110px 1fr 24px}.err{grid-template-columns:1fr}.timer{top:50px}}
+@media (prefers-reduced-motion:reduce){.garland li{animation:none}.ball{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<nav class="nav"><div class="navin">
+  <a class="brand" href="#home">🎄 Leave · Give · Keep</a>
+  <a href="#home" data-r="home">Start</a>
+  <a href="#a" data-r="a">Group A</a>
+  <a href="#b" data-r="b">Group B</a>
+  <a href="#c" data-r="c">Group C</a>
+  <a href="#grid" data-r="grid">Listening grid</a>
+  <a href="#discuss" data-r="discuss">Discussion</a>
+  <a href="#feedback" data-r="feedback">Feedback</a>
+  <a href="#words" data-r="words">Your words</a>
+  <span id="saved">✓ saved</span>
+  <button class="iconb" data-act="snow" title="Snow on / off">❄</button>
+</div></nav>
+<ul class="garland" aria-hidden="true"></ul>
+<div class="wrap">
+  <main id="app"></main>
+  <div class="foot">
+    Merry Christmas &amp; Happy New Year ✨ · Your answers are saved in this browser.
+    <br><button data-act="conn">🔌 Check connection</button><button data-act="dl">⬇ Download all my answers</button><button data-act="reset">↺ Clear my answers</button>
+  </div>
+</div>
+
+<div id="show" class="show" hidden>
+  <button class="xbtn" data-act="sclose">✕ Exit (Esc)</button>
+  <div class="sl"></div>
+  <div class="snav"><button data-act="sprev">←</button><span id="sno"></span><span id="sclock">0:00</span><button data-act="snext">→</button></div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ============ SETTINGS: Group 7 ============ */
+const CONFIG = {
+  GROUP_LABEL: 'Group 7',
+  PREFIX: 'ae7:leave-give-keep:',
+  NAME_KEY: 'ae7:name',
+  /* Web app URL (Leave Give Keep – Group 7): */
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwMqO9TweqNIwJkf32sHafautFmSeUtcd5nWzQFlqBL7d3UzCUWpd5M0Y4tqUygRvvP/exec',
+  HOME_URL: '../../',
+  IMG: { b: 'gifts.png', c: 'traditions.png' }
+};
+/* =========================================== */
+
+const VOX = [
+ {id:'emily',n:'Emily',age:39,part:'leave',t:`I'm leaving behind the exhausting business of worrying whether the things I do (or want to do) are cringe. Who says that being enthusiastic, trying new things and expressing ourselves earnestly are things to be embarrassed about? I'm calling b*******. In 2027 I'm dancing at the supermarket, learning new things even when I'm s*** at them (hello, DJing) and wearing the freaking weird shoes. It's actually f****** cool to be enthusiastic about life, to live as close to your true inner self as possible and not give a s*** about what anyone else thinks.`},
+ {id:'kristen',n:'Kristen',age:43,part:'leave',t:`For me, my 40s are less about having it all figured out and more about finally caring less. In 2027, I'm letting go of the fears that keep me small – I'll share my art, try writing poetry, put my own needs first without guilt, and make a lot more room for joy and play.`},
+ {id:'kasey-l',n:'Kasey',age:30,part:'leave',t:`I'm hoping to leave behind overthinking and wasting time worrying about making the right decisions, and to instead just take action – even if it's wrong. I want to embrace more movement and change in my life and to do it with grace. And to leave behind focusing on what I don't have instead of what I do have.`},
+ {id:'jane',n:'Jane',age:68,part:'leave',t:`I'm letting go of watching mindless clips when I'm tired and, instead, I'll pause to connect with myself and the world around me.`},
+ {id:'rory',n:'Rory',age:9,part:'leave',t:`This year I changed schools, and it felt strange and unfamiliar to me. It was scary and weird, but I got used to it, and I made a lot of friends who made me feel better. In 2027, I hope to forget all those feelings and have a year full of confidence.`},
+ {id:'afy-l',n:'Afy',age:61,part:'leave',t:`I want to worry less about things I can't change and enjoy the little moments more.`},
+ {id:'conor',n:'Conor',age:27,part:'leave',t:`TikTok, all the Reels, all the shorts. They're wasting my time and don't really provide anything. Like the ones where you end up watching a movie in parts. It's like, why do I keep watching these shorts from movies when I could just watch the full movie? And they do worsen your attention span. You either don't remember any of it, or you just scroll through c**p that you don't care about.`},
+ {id:'jessica-l',n:'Jessica',age:41,part:'leave',t:`Leaving behind the pressure to be productive every second, comparing my creative journey to others and waiting for everything to be perfect before putting myself out there. Here's to less overthinking, more backing myself, having fun along the way and letting things unfold.`},
+ {id:'jenny',n:'Jenny',age:65,part:'leave',t:`The stressfulness of a full-time job, because retirement takes a bit of settling into, and I still have dreams about work. I just want to build on more of the things I already have and enjoy.`},
+ {id:'freya',n:'Freya',age:39,part:'leave',t:`It sounds cliché but I'm letting go of fear in 2027. Or, more accurately, fear of fear. After some really bad times with my mental health over the last 12 months, I've realised fear isn't to be feared. I'm getting myself out more and doing things with the fear. Panic still pops its little head up, but I just scoop it up, put it in my pocket and continue living my life. Bye bye, fear of fear. Long live being afraid but doing it anyway.`},
+ {id:'sophie-l',n:'Sophie',age:35,part:'leave',t:`I'm letting go of what I can't control. As a Leo, neurodiverse girly, this is going to be easier said than done, to be honest. But it is badly needed and I am tired of investing energy into what I cannot change.`},
+ {id:'kate',n:'Kate',age:38,part:'leave',t:`The fear of actually using my scrapbooking supplies. I have so many cute stickers, folks. I've got beautiful papers, spools of washi tape, cute business cards and clothing tags I've collected over years. I even bought myself a scrapbooking caddy to carry everything in. But this seems to be the crafty equivalent of organising my desk by lining up all my highlighters in a neat little row: all talk and no action. In 2027 I pledge to work through this creative block, remove the goods from their packaging and commit them to a crisp, white journal page.`},
+ {id:'alba',n:'Alba',age:3,part:'leave',t:`Bear hunt is scary. No more bear hunt.`},
+ {id:'rose',n:'Rose',age:62,part:'bring',t:`Being a nan.`},
+ {id:'jessica-b',n:'Jessica',age:41,part:'bring',t:`Looking forward to more connections with like-minded women, creative friendships and community. More op-shopping, sewing and making days, and finding inspiration in the people and little moments along the way. Most of all, making memories with my family, exploring new places and enjoying a little more adventure. Here's to a year full of creativity, connection and fun.`},
+ {id:'emma',n:'Emma',age:32,part:'bring',t:`I'm looking forward to my health continuing to get better and being able to get out and about more. I'm also hoping to be able to grow my business and support myself more, and to feel like a normal person again. Really hoping the manosphere is squashed.`},
+ {id:'bree',n:'Bree',age:30,part:'bring',t:`Getting pregnant.`},
+ {id:'carla',n:'Carla',age:29,part:'bring',t:`I'm looking forward to more travelling, enjoying my new job and hopefully moving on from the negativity my last job brought me. Also, spending time with my family, getting another year with my dog, summer and turning 30.`},
+ {id:'kasey-b',n:'Kasey',age:30,part:'bring',t:`In 2027, I'm looking forward to a year of finding the best in every day – in making something feel special and memorable each day. I want to be more creative and have more adventures, even small ones, because I always think an adventure has to be such a big endeavour, but day-tripping and sightseeing in my own state are so enjoyable. Oh, and more dance parties, because dancing literally does make everything better – especially dancing with the girls!`},
+ {id:'sophie-b',n:'Sophie',age:35,part:'bring',t:`I am hoping to move overseas for a bit of a delayed overseas experience. After enjoying some of what Europe has to offer in 2026, I'm determined to explore more, make the most of it and immerse myself further into all that brilliant culture and art.`},
+ {id:'afy-b',n:'Afy',age:61,part:'bring',t:`I dream of having all my kids here from Iran, together with my partner's kids, while he plays music and I cook for everyone. Just to see them all happy, safe, laughing and enjoying being together would fill my heart.`},
+ {id:'tara',n:'Tara',age:35,part:'bring',t:`I'm looking forward to fashion week in March. I love how everyone gets dressed up and creates really interesting looks. It's a great week to experiment with personal style and play with layering and accessories. I'm teaching some workshops through my business Shop Gal that week and I always love hosting and teaching different textile design techniques.`},
+ {id:'zoe',n:'Zoë',age:25,part:'bring',t:`The world finally waking up to discover that generative AI is soulless and repetitive. Let's start hiring human artists again, please!`},
+ {id:'leah',n:'Leah',age:30,part:'bring',t:`I'm so excited to soak up my engagement season, celebrate with my favourite people, and just have the best time. I'm looking forward to all the laughter, memories and wedding-planning fun ahead in 2027.`},
+ {id:'haylee',n:'Haylee',age:27,part:'bring',t:`2027 will be the year of health is wealth. More moving my body and less pain. More ocean swims and park days in the sun. Vinyl records and feeling at home in my body.`},
+ {id:'shannon',n:'Shannon',age:30,part:'bring',t:`In 2027, I'm excited to make time for more planned fun, like going on little weekend jaunts away with my friends and partner, and more live music. I'm also looking forward to getting my health back on track, because my poor bod has been through the wringer recently. Oh, and I'm going to be an auntie! That'll be loads of fun. One more for good measure: I hope 2027 is the year that we finally crush and overcome the gross far-right views that have been rearing their ugly heads across Australia lately.`},
+ {id:'sharna',n:'Sharna',age:30,part:'bring',t:`No more studying ever, starting my career, and hopefully going overseas for the first time.`},
+ {id:'brad',n:'Brad',age:62,part:'bring',t:`In terms of personal life, the same as 2026 – I think I have the set up that's right for me. Everything else, here we go: this country needs to get out of its present rut, go nuclear and get turbines up fast to make energy cheap so we can become a manufacturing country again.`}
+];
+
+const GROUPS = {
+ a:{L:'A',key:'LEAVE',col:'var(--a)',title:'Back to the Future',src:'Vox pop · Australian lifestyle magazine',
+  q:'What are you leaving behind in 2026, and what are you looking forward to in 2027?',
+  skim:['What TWO questions were people asked?','Who answered? Ages go from 3 to 68. Which country are they from? Find the clues in the answers.'],
+  cats:{leave:['Fear & overthinking','Screens & habits','Life changes','Other'],bring:['Family & milestones','Travel & adventure','Health & body','Creativity & work','Society & politics']},
+  discuss:['Do worries change with age? Compare Rory (9), Kasey (30), Freya (39), Jenny (65) and Jane (68).','What do people want to bring into 2027: things, or states of mind?'],
+  critical:'Some answers are not about personal change at all (Emma, Zoë, Shannon, Brad). Do they belong in a festive feature? Why might the editor have kept them?',
+  expr:['let go of','easier said than done','keep me small','back myself','all talk and no action','take a bit of settling into','been through the wringer','rear their ugly heads','get out of a rut','for good measure','soak up','make the most of']},
+ b:{L:'B',key:'GIVE',col:'var(--b)',title:"What's the best gift you've ever given?",src:'Real Simple · Your Words',
+  q:"What's the best gift you've ever given?",
+  skim:['Is the question about the gift people GAVE or RECEIVED? Why might the magazine ask it this way?','Who answered? Find the Reader Spotlight: how old is Zoe D. and what does she do?'],
+  cats:['Experiences','Handmade gifts','Time & attention','Symbolic gifts','Practical gifts'],
+  discuss:['How many answers mention price or a brand? What does that tell you?','What makes a gift “the best” in the givers’ eyes?'],
+  critical:'Xu Guo “adopted” pheasants for her grandmother, who is delighted all over again every half hour. Is this a sad story or a happy one? How does the writer present it?',
+  expr:["grant someone's wish",'the queen of the household','this sounds so cliché','immeasurable','keep someone young','skimp on','lavish gifts','a pick-me-up','undivided attention','engraved','brought years of joy','I felt like a genius']},
+ c:{L:'C',key:'KEEP',col:'var(--c)',title:"What's your favorite end-of-year tradition?",src:'Real Simple · Your Words',
+  q:"What's your favorite end-of-year tradition?",
+  skim:['Decode the pun in “Loxing Day”. (Hint: Boxing Day + bagels with …)','Who answered? Are the traditions about one day or the whole season?'],
+  cats:['Looking back & planning','Food & family','Fresh start & decluttering','Nature, lights & feelings','Funny rituals'],
+  discuss:['Why are so many traditions about reflection (memory jar, keep / leave-behind list, word of the year, vision board, honest check-in)?','A burned list vs the Russian ritual of burning a wish and drinking the ashes with champagne: what do they have in common?'],
+  critical:'Which tradition would a Russian reader adopt at once, and which would seem strange? Why?',
+  expr:['a massive spread with all the fixings','a leisurely brunch','take stock of','in line with','aligned with','a fresh start','accumulate','revisit','ring in the New Year','hectic','mulled cider','a vision board','an honest check-in','on alert']}
+};
+
+const ROLES=[['Chair / Timekeeper','keeps time, gives everyone a turn'],['Mapper','fills in the map'],['Language reporter','collects 5–6 expressions'],['Presenter(s)','presents for 4 minutes']];
+const STEPS=[['Skim',3],['Map',7],['Pick',5],['Language hunt',5],['Prepare',5]];
+const PLAN=['1 · The question in one sentence. Who answered it and where are they from?','2 · The map: show 4–5 categories. Which one dominates?','3 · Two stand-out answers: why did you choose them?','4 · Language: who presents it? (your expressions from step 5 appear on the slide automatically)','5 · Our verdict: what does this text tell us about what people value at the end of the year?','6 · A question for the class (open, not yes / no)'];
+const DISC=[
+ ['Common thread','Look at the three texts together. What do people seem to value most at the end of the year: things, experiences, time or reflection? Give evidence from at least two texts.'],
+ ['Resolutions vs rituals','Kate calls herself “all talk and no action”. Group C’s traditions seem to stick. Why do rituals survive when resolutions fail?'],
+ ['The cultural lens','These are Australian and American voices. Which answers could easily come from Russia? Which would sound strange to a Russian reader, and which Russian traditions would puzzle them?'],
+ ['Earnestness vs cringe','Emily refuses to worry about being “cringe”. Is it cringe to share sincere New Year wishes publicly? Is your generation more or less afraid of sincerity?'],
+ ['The best-gift paradox','Why might giving make people happier than receiving? Do you agree?'],
+ ['Editor’s chair','If you edited a Russian magazine’s January issue, what one question would you ask readers, and why?']
+];
+const ERRS=[
+ ['I congratulate you with New Year!','I wish you a Happy New Year! / congratulate someone ON something','“Congratulate with” is a calque. For holidays, use “wish”.'],
+ ['She made me a present.','She gave me a present.','We GIVE presents. “Make” only if it is handmade.'],
+ ['We celebrate New Year in December 31.','We celebrate New Year ON 31 December / ON New Year’s Eve.','ON with dates and specific days.'],
+ ['What did you do on New Year?','What did you do AT New Year (BrE) / FOR New Year?','AT / FOR for the holiday period in general.'],
+ ['In Russia the Christmas holidays last ten days.','In Russia the New Year holidays last about ten days.','For English speakers, Christmas is 25 December. The Russian winter break is “the New Year holidays”.']
+];
+const WQ={A:'What are you leaving behind in 2026, and what are you looking forward to in 2027?',B:"What's the best gift you've ever given?",C:"What's your favourite end-of-year tradition?"};
+
+/* ============ helpers ============ */
+const APP=document.getElementById('app');
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const slug=x=>x.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const LABELS={};
+const LS={
+ key(k){return k==='@name'?CONFIG.NAME_KEY:CONFIG.PREFIX+k},
+ get(k){try{return localStorage.getItem(LS.key(k))||''}catch(e){return ''}},
+ set(k,v){try{localStorage.setItem(LS.key(k),v)}catch(e){}}
+};
+function fld(k,label,o={}){
+  LABELS[k]=label.replace(/<[^>]+>/g,'');
+  const ph=o.ph?` placeholder="${esc(o.ph)}"`:'';
+  const ctl=o.rows?`<textarea data-k="${k}" rows="${o.rows}"${ph}></textarea>`:`<input data-k="${k}"${ph}>`;
+  return `<label class="f"><span>${label}</span>${ctl}</label>`;
+}
+function hydrate(root){
+  root.querySelectorAll('[data-k]').forEach(el=>{
+    const v=LS.get(el.dataset.k);
+    if(el.type==='checkbox') el.checked=v==='1';
+    else if(el.type==='radio') el.checked=v===el.value;
+    else el.value=v;
+  });
+}
+function card(title,inner,cls=''){return `<section class="card ${cls}"><h2>${title}</h2>${inner}</section>`}
+function step(n,title,inner){return `<section class="card step"><h2><span class="num">${n}</span>${title}</h2>${inner}</section>`}
+let tt;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||3200)}
+let st;function saved(){const s=$('#saved');s.classList.add('on');clearTimeout(st);st=setTimeout(()=>s.classList.remove('on'),1200)}
+function dump(prefix){
+  const out=[];
+  try{for(let i=0;i<localStorage.length;i++){const full=localStorage.key(i);if(!full.startsWith(CONFIG.PREFIX+prefix))continue;const k=full.slice(CONFIG.PREFIX.length);if(k[0]==='_')continue;const v=localStorage.getItem(full);if(v)out.push([k,v])}}catch(e){}
+  out.sort((x,y)=>x[0].localeCompare(y[0],undefined,{numeric:true}));
+  return out.map(([k,v])=>`${LABELS[k]||k}: ${v}`).join('\n');
+}
+function sendBar(sec,note){
+  const t=LS.get('_sent.'+sec);
+  return `<div class="sendbar"><button class="btn green" data-act="send" data-sec="${sec}">📨 Send to teacher</button><button class="btn ghost" data-act="copy" data-sec="${sec}">⧉ Copy</button><span class="sst" id="sst-${sec}">${t?'✓ Recorded '+esc(t):''}</span><span class="hint">${note||'You can send again: your latest version replaces the old one.'}</span></div>`;
+}
+
+/* ============ sending + confirmation ============ */
+function payload(sec){
+  const nm=LS.get('@name');
+  if(sec==='lead') return ['Lead-in',nm,dump('lead.')];
+  if(['a','b','c'].includes(sec)){
+    const s=sumData(sec).map(x=>x.part+': '+x.rows.map(r=>r.c+' '+r.n).join(', ')).join(' | ');
+    return ['Group '+sec.toUpperCase(),nm||LS.get(sec+'.0.members'),'MAP SUMMARY: '+s+'\n'+dump(sec+'.')];
+  }
+  if(sec==='grid') return ['Listening grid',nm,dump('grid.')];
+  if(sec==='discuss') return ['Discussion',nm,dump('disc.')];
+  if(sec==='feedback') return ['Language feedback',nm,dump('fb.')];
+  if(sec==='words') return ['Your words',nm||LS.get('words.name'),dump('words.')+'\n'+dump('hw.')];
+  return ['Other',nm,''];
+}
+function jsonp(url){
+  return new Promise((res,rej)=>{
+    const cb='lgk'+Date.now()+Math.floor(Math.random()*1e5);
+    const s=document.createElement('script');
+    const timer=setTimeout(()=>{done();rej(new Error('timeout'))},12000);
+    function done(){clearTimeout(timer);try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()}
+    window[cb]=d=>{done();res(d)};
+    s.onerror=()=>{done();rej(new Error('network'))};
+    s.src=url+(url.indexOf('?')>-1?'&':'?')+'callback='+cb+'&_='+Date.now();
+    document.head.appendChild(s);
+  });
+}
+let sending=false;
+async function send(sec,btn){
+  const [section,who,text]=payload(sec);
+  if(!String(who||'').trim()){toast('✍ Write your name first (Start page or the team box)');return}
+  if(!text.trim()){toast('Nothing to send yet');return}
+  if(!CONFIG.SCRIPT_URL){copyText(section,who,text);return}
+  if(sending)return;sending=true;
+  const sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  if(btn){btn.disabled=true;btn.textContent='⏳ Sending…'}
+  let ok=false;
+  try{
+    await fetch(CONFIG.SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({name:who,group:CONFIG.GROUP_LABEL,section:section,answers:text,sid:sid})});
+    for(let i=0;i<4&&!ok;i++){
+      await wait(i?2000:800);
+      try{const d=await jsonp(CONFIG.SCRIPT_URL+'?check='+encodeURIComponent(sid));ok=!!(d&&d.ok)}catch(e){}
+    }
+  }catch(e){}
+  sending=false;
+  if(btn){btn.disabled=false;btn.textContent='📨 Send to teacher'}
+  if(ok){
+    const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    LS.set('_sent.'+sec,t);
+    const s=$('#sst-'+sec);if(s)s.textContent='✓ Recorded '+t;
+    toast('🎁 Recorded in your teacher’s table!');
+  }else{
+    toast('⚠ Not confirmed. Press “Copy” and paste your answers into the chat.',6000);
+  }
+}
+async function checkConn(){
+  if(!CONFIG.SCRIPT_URL){toast('SCRIPT_URL is empty: answers are only copied, not sent.',5000);return}
+  toast('🔌 Checking…');
+  try{
+    const d=await jsonp(CONFIG.SCRIPT_URL+'?ping=1');
+    toast(d&&d.ok?`✓ Connected: sheet “${d.sheet}”, ${d.rows} row(s)`:'⚠ The script answered, but something is wrong',5000);
+  }catch(e){toast('⚠ No connection to the table script. Check the URL and “Who has access: Anyone”.',6000)}
+}
+async function copyText(section,who,text){
+  const full=`${CONFIG.GROUP_LABEL} · ${section}\n${who}\n\n${text}`;
+  try{await navigator.clipboard.writeText(full);toast('Copied! Paste it into the class doc or chat.')}
+  catch(e){download(full,section)}
+}
+function download(text,name){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  a.download=('leave-give-keep-'+(name||'answers')).replace(/\s+/g,'-')+'.txt';
+  document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ============ pages ============ */
+function renderHome(){
+  const lead=[['LEAVE','lead.1leave','One thing you’d happily leave behind in 2026'],['GIVE','lead.2give','One gift you’ve given that you’re proud of'],['KEEP','lead.3keep','One end-of-year tradition you’d never give up']];
+  const tl=[['0–7','Lead-in: LEAVE · GIVE · KEEP','#home'],['7–10','Groups & roles','#a'],['10–35','Group work (25 min)','#a'],['35–38','Back together: listening grid','#grid'],['38–59','Presentations A → B → C','#grid'],['59–71','Whole-class discussion','#discuss'],['71–75','Language feedback','#feedback'],['75–80','Your words & homework','#words']];
+  APP.innerHTML=`
+  <header class="hero">
+    <div class="kick">${esc(CONFIG.GROUP_LABEL)} · New Year &amp; Christmas · 80 min</div>
+    <h1>Leave it <span>·</span> Give it <span>·</span> Keep it</h1>
+    <p>Three magazine texts, three festive questions: what we let go of, what we give and what we keep.</p>
+    <a class="back" href="${CONFIG.HOME_URL}">← All lessons</a>
+  </header>
+  ${card('🎅 Your name',fld('@name','First name and surname',{ph:'e.g. Anna Petrova'}),'ribbon')}
+  ${card('✨ Lead-in · 60 seconds to think',`<p class="hint">Answer at least ONE question in one sentence.</p>
+    ${lead.map(l=>fld(l[1],`<b style="color:var(--red2)">${l[0]}</b> · ${l[2]}`,{ph:'One sentence…'})).join('')}
+    ${fld('lead.4culture','Which is the bigger celebration in your family: New Year or Christmas? Why is it the other way round in the UK, the US or Australia?',{rows:2})}
+    ${sendBar('lead')}`)}
+  ${card('🎄 Choose your group',`<div class="orns">
+    ${['a','b','c'].map(g=>{const G=GROUPS[g];return `<a class="orn" href="#${g}" style="--col:${G.col}"><div class="ball">${G.L}<small>${G.key}</small></div><b>${esc(G.title)}</b><i>${esc(G.src)}</i></a>`}).join('')}
+  </div>`)}
+  ${card('🗺 Lesson map',`<ul class="tl">${tl.map(t=>`<li><time>${t[0]}</time><a href="${t[2]}">${t[1]}</a></li>`).join('')}</ul>`)}`;
+  hydrate(APP);
+}
+
+let curG=null;
+function renderGroup(g){
+  const G=GROUPS[g];LS.set('_mygroup',g);
+  const P=g+'.';
+  let h=`<section class="band" style="--col:${G.col}"><div class="tag">Group ${G.L} · ${G.key}</div><h1>${esc(G.title)}</h1><div>${esc(G.src)}</div><p class="q">“${esc(G.q)}”</p></section>`;
+  h+=card('👥 Your team',fld('@name','Your name (the person who presses “Send”)',{ph:'e.g. Anna Petrova'})+fld(P+'0.members','Group members (all names)',{ph:'Anna, Boris, Vera…'})+`<div class="roles">${ROLES.map((r,i)=>fld(P+'0.role'+i,`${r[0]} <small style="font-weight:400;color:var(--muted)">· ${r[1]}</small>`,{ph:'name'})).join('')}</div><p class="hint">You have 25 minutes. Your presentation is 4 minutes maximum. At minute 20 the Chair checks the presentation plan.</p>`,'ribbon');
+  h+=`<div class="timer" id="timer"><div class="tsteps">${STEPS.map(s=>`<span style="flex:${s[1]}">${s[0]} · ${s[1]}′</span>`).join('')}</div><div class="tctl"><b id="tleft">25:00</b><button class="btn" data-act="tgo" id="tgo">▶ Start</button><button class="btn ghost" data-act="treset">↺ Reset</button><span class="hint" style="margin-left:auto">The Chair starts the timer</span></div><div class="tprog"><i id="tbar"></i></div></div>`;
+  h+=step(1,'Skim · 3 min',G.skim.map((q,i)=>fld(P+'1.skim'+i,q,{rows:2})).join(''));
+  h+=step(2,'Map · 7 min',g==='a'?mapA():mapImg(g));
+  h+=step(3,'Pick · 5 min',pickHTML(g));
+  h+=step(4,'Discuss (while you map and pick)',G.discuss.map((q,i)=>fld(P+'4.disc'+i,q,{rows:3})).join(''));
+  h+=step(5,'Language hunt · 5 min',`<p class="hint">Language reporter: tap 5–6 expressions, then write a paraphrase and your own example for each. <b id="lcount"></b></p><div class="chips" id="chips"></div><div class="row"><input id="lown" placeholder="Found another useful expression? Type it here" style="flex:1;min-width:220px"><button class="btn ghost" data-act="ladd">+ Add</button></div><div id="lrows"></div>`);
+  h+=step(6,'Critical eye',fld(P+'6.crit',G.critical,{rows:3}));
+  h+=step(7,'Presentation plan · 5 min',`<div class="row" style="margin-bottom:6px"><button class="btn gold" data-act="fill">✨ Fill 2 &amp; 3 from our work</button><button class="btn" data-act="present">▶ Presentation mode</button></div>`+PLAN.map((p,i)=>fld(P+'7plan'+(i+1),p,{rows:i===3?1:2})).join('')+`<div class="qwarn" id="qwarn"></div>`+sendBar(g,'Send after the presentation too, so the teacher has your final version.'));
+  h+=`<div class="nextnav"><a class="btn ghost" href="#home">← Start</a><a class="btn gold" href="#grid">Listening grid →</a></div>`;
+  APP.innerHTML=h;hydrate(APP);
+  drawSum(g);drawLang(g);if(g==='a')drawPicks();qHint(g);tTick();
+}
+
+function mapA(){
+  const card=v=>{const k='a.2map.'+v.id;LABELS[k]=`Map · ${v.n}, ${v.age}`;const cats=GROUPS.a.cats[v.part];
+    return `<article class="vox" style="--col:${v.part==='leave'?'var(--a)':'var(--b)'}"><p>“${esc(v.t)}”</p><div class="who">– ${esc(v.n.toUpperCase())}, ${v.age}</div>
+    <div class="vf"><select data-k="${k}"><option value="">— category —</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+    <button class="pk" data-pick="moving" data-id="${v.id}" title="Most moving">❤</button><button class="pk" data-pick="surprising" data-id="${v.id}" title="Most surprising">⚡</button></div></article>`};
+  return `<p class="hint">Choose a category for every answer. The bars update as you go. Big group? <b>A1</b> maps “Leave it”, <b>A2</b> maps “Bring it”.</p>
+  <div class="vhead"><span class="pill">A1</span><h3>Leave it in the past</h3></div><div class="voxgrid">${VOX.filter(v=>v.part==='leave').map(card).join('')}</div>
+  <div class="vhead"><span class="pill">A2</span><h3>Bring it to the future</h3></div><div class="voxgrid">${VOX.filter(v=>v.part==='bring').map(card).join('')}</div>
+  <div id="sum"></div>`;
+}
+function mapImg(g){
+  const G=GROUPS[g],img=CONFIG.IMG[g];
+  return `<figure class="mag"><div class="scroll"><a href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="${esc(G.title)}" onerror="this.closest('figure').classList.add('noimg')"></a></div><figcaption>Tap the page to open it full size in a new tab.</figcaption><p class="noimgmsg">📎 The magazine page isn’t on the site yet. Your teacher will share it in the chat.</p></figure>
+  <table class="maptab"><tr><th>Category</th><th>Who? (names)</th><th>How many</th></tr>
+  ${G.cats.map((c,i)=>{const kw=g+'.2who'+i,kn=g+'.2n'+i;LABELS[kw]='Map · '+c+' · who';LABELS[kn]='Map · '+c+' · how many';return `<tr><td><b>${esc(c)}</b></td><td><input data-k="${kw}" placeholder="e.g. Aria, Rebecca…"></td><td><input class="nr" type="number" min="0" max="40" data-k="${kn}"></td></tr>`}).join('')}
+  </table><div id="sum"></div>`;
+}
+function sumData(g){
+  const G=GROUPS[g];
+  if(g==='a') return ['leave','bring'].map(p=>({part:p==='leave'?'Leave it in the past':'Bring it to the future',rows:G.cats[p].map(c=>({c,n:VOX.filter(v=>v.part===p&&LS.get('a.2map.'+v.id)===c).length}))}));
+  return [{part:'Our map',rows:G.cats.map((c,i)=>({c,n:+LS.get(g+'.2n'+i)||0}))}];
+}
+function barsHTML(g){
+  return `<div class="sumwrap">${sumData(g).map(s=>{const max=Math.max(1,...s.rows.map(r=>r.n));return `<div class="sum"><h4>${s.part}</h4>${s.rows.map(r=>`<div class="br"><span>${esc(r.c)}</span><div class="track"><i style="width:${r.n/max*100}%"></i></div><b>${r.n}</b></div>`).join('')}</div>`}).join('')}</div>`;
+}
+function drawSum(g){
+  const s=$('#sum');if(!s)return;
+  let head='';
+  if(g==='a'){const n=VOX.filter(v=>LS.get('a.2map.'+v.id)).length;head=`<p class="hint">Mapped <b>${n}</b> of ${VOX.length} answers.</p>`}
+  s.innerHTML=head+barsHTML(g);
+}
+function pickHTML(g){
+  const T=[['moving','❤ Most moving'],['surprising','⚡ Most surprising']];
+  if(g==='a') return `<p class="hint">Use the ❤ and ⚡ buttons on the cards in step 2.</p>`+T.map(t=>`<div class="pickbox"><h4>${t[1]}</h4><div id="pick-${t[0]}"></div>${fld('a.3why.'+t[0],'Why did you choose it?',{rows:2})}</div>`).join('');
+  return T.map(t=>`<div class="pickbox"><h4>${t[1]}</h4><div class="grid2">${fld(g+'.3'+t[0]+'.who','Who? (name)')}${fld(g+'.3'+t[0]+'.quote','Key words from the answer')}</div>${fld(g+'.3'+t[0]+'.why','Why did you choose it?',{rows:2})}</div>`).join('');
+}
+function drawPicks(){
+  ['moving','surprising'].forEach(t=>{const v=VOX.find(x=>x.id===LS.get('a.3pick.'+t));const b=$('#pick-'+t);if(b)b.innerHTML=v?`<blockquote>“${esc(v.t)}”<cite>– ${esc(v.n.toUpperCase())}, ${v.age}</cite></blockquote>`:'<p class="hint"><em>Not chosen yet.</em></p>'});
+  document.querySelectorAll('.pk').forEach(b=>b.classList.toggle('on',LS.get('a.3pick.'+b.dataset.pick)===b.dataset.id));
+  LABELS['a.3pick.moving']='Most moving (id)';LABELS['a.3pick.surprising']='Most surprising (id)';
+}
+function getSel(g){try{return JSON.parse(LS.get(g+'.5sel'))||[]}catch(e){return []}}
+function drawLang(g){
+  const G=GROUPS[g],sel=getSel(g);LABELS[g+'.5sel']='Chosen expressions';
+  const all=G.expr.concat(sel.filter(x=>!G.expr.includes(x)));
+  $('#chips').innerHTML=all.map(x=>`<button class="chip${sel.includes(x)?' on':''}" data-expr="${esc(x)}">${esc(x)}</button>`).join('');
+  $('#lcount').textContent='('+sel.length+' / 6)';
+  $('#lrows').innerHTML=sel.length?sel.map(x=>{const s=slug(x);return `<div class="lrow"><b>${esc(x)}</b><div class="grid2">${fld(g+'.5x.'+s+'.p','Paraphrase · '+x,{ph:'= …'})}${fld(g+'.5x.'+s+'.e','Your own example · '+x,{ph:'e.g. …'})}</div></div>`}).join(''):'<p class="hint">Tap 5–6 expressions above.</p>';
+  hydrate($('#lrows'));
+}
+function toggleExpr(x){
+  const g=curG;if(!g)return;let sel=getSel(g);
+  if(sel.includes(x))sel=sel.filter(y=>y!==x);
+  else{if(sel.length>=6){toast('Six is enough. Remove one first.');return}sel.push(x)}
+  LS.set(g+'.5sel',JSON.stringify(sel));drawLang(g);saved();
+}
+function qHint(g){
+  const w=$('#qwarn');if(!w)return;const q=LS.get(g+'.7plan6').trim();
+  w.textContent=/^(do|does|did|is|are|was|were|can|could|will|would|have|has|should)\b/i.test(q)?'⚠ Item 6 is a yes / no question. Try starting with What, Why, How or To what extent…':'';
+}
+function fillPlan(g){
+  let msg=[];
+  if(!LS.get(g+'.7plan2')){
+    const t=sumData(g).map(s=>{const r=s.rows.filter(x=>x.n).sort((a,b)=>b.n-a.n);return r.length?`${s.part}: ${r.map(x=>x.c+' ('+x.n+')').join(', ')}. The biggest category is “${r[0].c}”.`:''}).filter(Boolean).join('\n');
+    if(t){LS.set(g+'.7plan2',t);msg.push('2')}
+  }
+  if(!LS.get(g+'.7plan3')){
+    const lines=['moving','surprising'].map(t=>{
+      if(g==='a'){const v=VOX.find(x=>x.id===LS.get('a.3pick.'+t));return v?`${t==='moving'?'Most moving':'Most surprising'}: ${v.n}, ${v.age}. ${LS.get('a.3why.'+t)}`:''}
+      const w=LS.get(g+'.3'+t+'.who');return w?`${t==='moving'?'Most moving':'Most surprising'}: ${w}. ${LS.get(g+'.3'+t+'.why')}`:''}).filter(Boolean);
+    if(lines.length){LS.set(g+'.7plan3',lines.join('\n'));msg.push('3')}
+  }
+  hydrate(APP);
+  toast(msg.length?'Filled item '+msg.join(' & ')+'. Now edit it in your own words!':'Items 2 and 3 already have text, or your map is empty.');
+}
+
+/* timer */
+const TOTAL=25*60*1000;
+function tState(){try{return JSON.parse(LS.get('_timer.'+curG))||{run:false,t0:0,acc:0}}catch(e){return {run:false,t0:0,acc:0}}}
+function tSave(s){LS.set('_timer.'+curG,JSON.stringify(s))}
+function tTick(){
+  const el=$('#tleft');if(!el||!curG)return;
+  const s=tState(),used=s.acc+(s.run?Date.now()-s.t0:0),left=Math.max(0,TOTAL-used);
+  el.textContent=left?Math.floor(left/60000)+':'+String(Math.floor(left%60000/1000)).padStart(2,'0'):'Time! ⏰';
+  $('#tbar').style.width=Math.min(100,used/TOTAL*100)+'%';
+  $('#tgo').textContent=s.run?'❚❚ Pause':'▶ Start';
+  const mins=used/60000;let acc=0;
+  document.querySelectorAll('.tsteps span').forEach((sp,i)=>{const a0=acc;acc+=STEPS[i][1];sp.classList.toggle('now',used>0&&mins>=a0&&mins<acc);sp.classList.toggle('done',mins>=acc)});
+}
+setInterval(tTick,500);
+
+function myGroupSelect(){LABELS['_mygroup']='My group';return `<label class="f"><span>My group (we don’t fill in our own row)</span><select data-k="_mygroup"><option value="">— choose —</option>${['a','b','c'].map(g=>`<option value="${g}">Group ${g.toUpperCase()} · ${GROUPS[g].key}</option>`).join('')}</select></label>`}
+
+function renderGrid(){
+  const my=LS.get('_mygroup');
+  const cols=[['theme','Main theme'],['answer','Most striking answer'],['steal','One expression I’ll steal'],['q','My question for them']];
+  APP.innerHTML=`<header class="hero"><div class="kick">Stages 4–5 · 35–59 min</div><h1>Listening <span>grid</span></h1><p>While each group presents, fill in their row. After each talk, the teacher picks <b>two people</b> to ask their question, so everyone needs one ready!</p></header>
+  ${card('👂 Listen and take notes',myGroupSelect()+['a','b','c'].filter(g=>g!==my).map(g=>`<div class="gcard" style="--col:${GROUPS[g].col}"><h3>Group ${g.toUpperCase()} · ${GROUPS[g].key} · <i style="font-weight:400">${esc(GROUPS[g].title)}</i></h3><div class="grid2">${cols.map(c=>fld('grid.'+g+'.'+c[0],'Group '+g.toUpperCase()+' · '+c[1],{rows:2})).join('')}</div></div>`).join('')+sendBar('grid'),'ribbon')}
+  <div class="nextnav"><a class="btn ghost" href="#home">← Start</a><a class="btn gold" href="#discuss">Discussion →</a></div>`;
+  hydrate(APP);
+}
+
+let pairEnd=0;
+function renderDiscuss(){
+  APP.innerHTML=`<header class="hero"><div class="kick">Stage 6 · 59–71 min</div><h1>Whole-class <span>discussion</span></h1><p>First 2 minutes in a pair with someone from a different group, then the whole class. Always back up your ideas: <i>Which answer supports that?</i></p></header>
+  ${card('⏱ Pair talk',`<div class="row"><button class="btn gold" data-act="pair">▶ Start 2 minutes</button><b id="pairt" style="font:700 24px Georgia,serif;color:var(--red2)">2:00</b></div>`)}
+  ${card('💬 Questions',DISC.map((d,i)=>`<div class="qcard"><h4>${i+1}. ${d[0]}</h4><p style="margin:0 0 4px">${d[1]}</p>${fld('disc.q'+(i+1),'My notes and evidence · Q'+(i+1)+' '+d[0],{rows:2})}</div>`).join('')+sendBar('discuss'),'ribbon')}
+  <div class="nextnav"><a class="btn ghost" href="#grid">← Listening grid</a><a class="btn gold" href="#feedback">Feedback →</a></div>`;
+  hydrate(APP);
+}
+setInterval(()=>{const el=$('#pairt');if(!el)return;const l=Math.max(0,pairEnd-Date.now());el.textContent=pairEnd?(l?Math.floor(l/60000)+':'+String(Math.ceil(l%60000/1000)%60).padStart(2,'0'):'Time! Back to the whole class 🔔'):'2:00'},300);
+
+function renderFeedback(){
+  APP.innerHTML=`<header class="hero"><div class="kick">Stage 7 · 71–75 min</div><h1>Language <span>feedback</span></h1><p>Correct each sentence yourself first, then check.</p></header>
+  ${card('🔧 Fix it',ERRS.map((e,i)=>{LABELS['fb.'+i]='Correction '+(i+1)+' ('+e[0]+')';return `<div class="err"><div><s>${esc(e[0])}</s></div><input data-k="fb.${i}" placeholder="Your correction"><button class="btn ghost" data-act="check" data-i="${i}">Check</button><div class="ans" id="ans${i}">✓ <b>${esc(e[1])}</b><br><small>${esc(e[2])}</small></div></div>`}).join('')+`<p class="hint">Your teacher may add mistakes from today’s lesson on the screen.</p>`+sendBar('feedback'),'ribbon')}
+  <div class="nextnav"><a class="btn ghost" href="#discuss">← Discussion</a><a class="btn gold" href="#words">Your words →</a></div>`;
+  hydrate(APP);
+}
+
+function exprRe(x){
+  const words=x.toLowerCase().replace(/…|\.\.\./g,'').split(/\s+/).filter(Boolean);
+  const parts=words.map(w=>{
+    if(w==='someone'||w==="someone's")return "\\w+(?:'s)?";
+    if(['their','its','my','your','his','her','our','me','myself'].includes(w))return '\\w+';
+    const c=w.replace(/[^a-z'-]/g,'');
+    return (c.length>4?c.slice(0,c.length-2):c)+'[\\w-]*';
+  });
+  return new RegExp('\\b'+parts.join('\\s+'),'i');
+}
+function renderWords(){
+  LABELS['words.q']='Question';LABELS['words.text']='Text';LABELS['hw.choice']='Homework choice';
+  APP.innerHTML=`<header class="hero"><div class="kick">Stage 8 · 75–80 min</div><h1>Your <span>words</span></h1><p>Write your own vox pop (40–60 words) for our class “Your Words” winter page. Use <b>2 expressions from another group’s text</b>.</p></header>
+  ${card('✍ Choose a question',`<div class="radios">${Object.keys(WQ).map(k=>`<label><input type="radio" name="wq" data-k="words.q" value="${k}"> <span><b>${k} ·</b> ${esc(WQ[k])}</span></label>`).join('')}</div>`+myGroupSelect(),'ribbon')}
+  ${card('📝 Your answer',fld('words.text','Your vox pop (40–60 words, magazine style)',{rows:5,ph:'“In 2027 I’m finally letting go of…”'})+`<div id="wcheck"></div><p class="hint">The expression check is automatic and approximate. Your teacher will double-check.</p>
+    <div class="grid2">${fld('words.name','Name for the signature',{ph:'Anna'})}${fld('words.age','Age',{ph:'18'})}${fld('words.city','City',{ph:'Moscow'})}</div>
+    <h3>Preview</h3><div class="yw" id="wprev"></div>`+sendBar('words'))}
+  ${card('🎁 Homework · choose one',`<div class="radios">
+    <label><input type="radio" name="hw" data-k="hw.choice" value="essay"> <span><b>Opinion essay, 250+ words:</b> <i>Are New Year’s resolutions a waste of time?</i> Use the course skeleton (thesis → This essay examines… before concluding; Admittedly…; This argument overlooks…). You may open with <i>As the year draws to a close, …</i> Remember: no vox pop style in an essay (no “Oh, and…”, no fragments, no “Bye bye, fear”).</span></label>
+    <label><input type="radio" name="hw" data-k="hw.choice" value="letter"> <span><b>Letter to the magazine, 150–200 words:</b> <i>What’s something small that brings you joy every single day?</i></span></label></div>`)}
+  <div class="nextnav"><a class="btn ghost" href="#feedback">← Feedback</a><a class="btn gold" href="#home">🎄 Start</a></div>`;
+  hydrate(APP);drawWords();
+}
+function drawWords(){
+  const box=$('#wcheck');if(!box)return;
+  const t=LS.get('words.text'),n=(t.match(/[A-Za-z0-9’'-]+/g)||[]).length,own=LS.get('_mygroup');
+  const found=[];['a','b','c'].forEach(g=>GROUPS[g].expr.forEach(x=>{if(exprRe(x).test(t))found.push([g,x])}));
+  const other=found.filter(f=>f[0]!==own);
+  box.innerHTML=`<span class="wc ${n>=40&&n<=60?'ok':'no'}">Words: <b>${n}</b> / 40–60</span><span class="wc ${other.length>=2?'ok':'no'}">Expressions from another group: <b>${other.length}</b> / 2</span>${own?'':' <small class="hint">Choose your group above.</small>'}<div class="chips">${found.map(f=>`<span class="chip on${f[0]===own?' own':''}">${f[0].toUpperCase()} · ${esc(f[1])}</span>`).join('')}</div>`;
+  const q=LS.get('words.q'),nm=LS.get('words.name')||'NAME',city=LS.get('words.city');
+  $('#wprev').innerHTML=`<div class="ywq">${esc(WQ[q]||'Choose a question')}</div><p>“${t?nl(t):'…'}”</p><div class="ysig">– ${esc(nm.toUpperCase())}, ${esc(LS.get('words.age')||'18')}${city?', '+esc(city):''}</div>`;
+}
+
+/* presentation mode */
+let SL=[],si=0,sStart=0;
+function present(g){
+  const G=GROUPS[g],P=i=>LS.get(g+'.7plan'+i),sel=getSel(g);
+  const picks=['moving','surprising'].map(t=>{
+    if(g==='a'){const v=VOX.find(x=>x.id===LS.get('a.3pick.'+t));return v?`<blockquote>“${esc(v.t)}”<cite>– ${esc(v.n.toUpperCase())}, ${v.age}</cite></blockquote>`:''}
+    const w=LS.get(g+'.3'+t+'.who'),q=LS.get(g+'.3'+t+'.quote');return (w||q)?`<blockquote>“${esc(q)}”<cite>– ${esc(w)}</cite></blockquote>`:''}).join('');
+  SL=[
+   ['The question',`<p class="big">“${esc(G.q)}”</p><p>${nl(P(1))}</p>`],
+   ['The map',barsHTML(g)+`<p>${nl(P(2))}</p>`],
+   ['Two stand-out answers',picks+`<p>${nl(P(3))}</p>`],
+   ['Language',`<ul>${sel.map(x=>{const s=slug(x);return `<li><b>${esc(x)}</b> = ${esc(LS.get(g+'.5x.'+s+'.p'))}<br><i>${esc(LS.get(g+'.5x.'+s+'.e'))}</i></li>`}).join('')}</ul><p>${nl(P(4))}</p>`],
+   ['Our verdict',`<p class="big">${nl(P(5))}</p>`],
+   ['A question for the class',`<p class="big">${nl(P(6))}</p>`]
+  ];
+  si=0;sStart=Date.now();drawSlide();$('#show').hidden=false;document.body.style.overflow='hidden';
+}
+function drawSlide(){const [t,h]=SL[si];$('#show .sl').innerHTML=`<div class="stag">Group ${GROUPS[curG].L} · ${GROUPS[curG].key}</div><h2>${t}</h2>${h}`;$('#sno').textContent=(si+1)+' / '+SL.length}
+function closeShow(){$('#show').hidden=true;document.body.style.overflow=''}
+setInterval(()=>{if($('#show').hidden)return;const s=Math.floor((Date.now()-sStart)/1000),c=$('#sclock');c.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');c.classList.toggle('over',s>=240)},500);
+document.addEventListener('keydown',e=>{
+  if($('#show').hidden)return;
+  if(e.key==='ArrowRight'||e.key===' '){si=Math.min(SL.length-1,si+1);drawSlide();e.preventDefault()}
+  if(e.key==='ArrowLeft'){si=Math.max(0,si-1);drawSlide()}
+  if(e.key==='Escape')closeShow();
+});
+
+/* events */
+function onField(e){
+  const el=e.target;if(!el.dataset||!el.dataset.k)return;
+  if(el.type==='radio'&&!el.checked)return;
+  const k=el.dataset.k;
+  LS.set(k,el.type==='checkbox'?(el.checked?'1':''):el.value);saved();
+  if(/^[abc]\.2/.test(k))drawSum(k[0]);
+  if(/^[abc]\.7plan6$/.test(k))qHint(k[0]);
+  if(k.startsWith('words.'))drawWords();
+  if(k==='_mygroup'){if(current==='grid'&&e.type==='change')renderGrid();if(current==='words')drawWords()}
+}
+document.addEventListener('input',onField);
+document.addEventListener('change',onField);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pick){const k='a.3pick.'+b.dataset.pick;LS.set(k,LS.get(k)===b.dataset.id?'':b.dataset.id);drawPicks();saved();return}
+  if(b.dataset.expr!==undefined){toggleExpr(b.dataset.expr);return}
+  const a=b.dataset.act;if(!a)return;
+  if(a==='send')send(b.dataset.sec,b);
+  if(a==='copy'){const p=payload(b.dataset.sec);copyText(p[0],p[1]||'(no name)',p[2])}
+  if(a==='conn')checkConn();
+  if(a==='tgo'){const s=tState();if(s.run){s.acc+=Date.now()-s.t0;s.run=false}else{s.t0=Date.now();s.run=true}tSave(s);tTick()}
+  if(a==='treset'&&confirm('Reset the 25-minute timer?')){tSave({run:false,t0:0,acc:0});tTick()}
+  if(a==='fill')fillPlan(curG);
+  if(a==='present')present(curG);
+  if(a==='ladd'){const i=$('#lown'),v=i.value.trim();if(v){i.value='';if(!getSel(curG).includes(v))toggleExpr(v)}}
+  if(a==='check')$('#ans'+b.dataset.i).classList.add('open');
+  if(a==='pair')pairEnd=Date.now()+120000;
+  if(a==='sclose')closeShow();
+  if(a==='snext'){si=Math.min(SL.length-1,si+1);drawSlide()}
+  if(a==='sprev'){si=Math.max(0,si-1);drawSlide()}
+  if(a==='snow')toggleSnow();
+  if(a==='dl')download([['Lead-in','lead.'],['Group A','a.'],['Group B','b.'],['Group C','c.'],['Listening grid','grid.'],['Discussion','disc.'],['Feedback','fb.'],['Your words','words.'],['Homework','hw.']].map(x=>{const d=dump(x[1]);return d?'== '+x[0]+' ==\n'+d:''}).filter(Boolean).join('\n\n')||'(empty)',LS.get('@name')||'answers');
+  if(a==='reset'&&confirm('Delete all your answers on this device? (Do this only after sending them.)')){
+    try{Object.keys(localStorage).filter(k=>k.startsWith(CONFIG.PREFIX)&&!k.endsWith('_snow')).forEach(k=>localStorage.removeItem(k))}catch(err){}
+    route();toast('Cleared. Ready for a fresh start ✨');
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lown'){e.preventDefault();$('[data-act="ladd"]').click()}});
+
+/* router */
+const routes={home:renderHome,a:()=>renderGroup('a'),b:()=>renderGroup('b'),c:()=>renderGroup('c'),grid:renderGrid,discuss:renderDiscuss,feedback:renderFeedback,words:renderWords};
+let current='home';
+function route(){
+  const r=(location.hash||'#home').slice(1).toLowerCase();
+  current=routes[r]?r:'home';curG=['a','b','c'].includes(current)?current:null;
+  routes[current]();
+  document.querySelectorAll('.nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===current));
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* garland + snow */
+document.querySelector('.garland').innerHTML='<li></li>'.repeat(26);
+let snowOn=true;
+(function(){
+  const c=$('#snow'),x=c.getContext('2d');let W,H;const fl=[];
+  snowOn=LS.get('_snow')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener('resize',size);
+  for(let i=0;i<85;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random(),d:Math.random()*6.28});
+  (function f(){x.clearRect(0,0,W,H);if(snowOn){x.fillStyle='rgba(255,255,255,.85)';for(const p of fl){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}}requestAnimationFrame(f)})();
+})();
+function toggleSnow(){snowOn=!snowOn;LS.set('_snow',snowOn?'on':'off');toast(snowOn?'❄ Snow on':'Snow off')}
+
+route();
+</script>
+</body>
+</html>
 
