@@ -1,0 +1,36 @@
+:root{--exam-ink:#173246;--exam-blue:#226d8b;--exam-soft:#e9f4f4;--exam-line:#d8e6e9}
+html{scroll-behavior:smooth;scroll-padding-top:130px}body{font-family:"Golos Text",sans-serif;background:#f4f8f8;color:#26475a}
+.exam-wrap{width:min(1120px,calc(100% - 32px));margin:auto}.exam-hero{background:#112d3e;color:white;padding:42px 0 32px;position:relative;overflow:hidden}
+.exam-hero:after{content:"";position:absolute;right:-130px;top:-210px;border:80px solid rgba(125,201,187,.16);height:430px;width:430px;border-radius:50%;pointer-events:none}
+.exam-hero h1{font:800 clamp(34px,6vw,65px)/1.07 Manrope,sans-serif;letter-spacing:-.04em;margin:10px 0}.exam-hero h1 em{color:#91d6c6;font-style:normal}.exam-hero p{color:#d5e5ea;max-width:70ch;margin:0}
+.exam-back{color:#b4e7e4;font-size:13px;text-decoration:none}.exam-chips{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}.exam-chips span{background:#214356;border:1px solid #416475;border-radius:999px;padding:7px 11px;font-size:13px}
+.exam-card{background:white;border:1px solid var(--exam-line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 30px #1a4e5e0b}
+.exam-start{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;padding-top:26px;padding-bottom:48px}
+.exam-start label{font-weight:700;display:block;margin-bottom:8px}.exam-start input{width:100%;padding:14px;border:1.5px solid #aebfc6;border-radius:11px;font:inherit;background:white}
+.exam-btn{appearance:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1.5px solid var(--exam-blue);border-radius:12px;padding:13px 20px;font:700 15px "Golos Text";cursor:pointer;background:white;color:var(--exam-blue);min-height:44px;text-decoration:none}
+.exam-btn.primary{background:var(--exam-blue);color:white}.exam-btn:hover:not(:disabled){filter:brightness(.94)}.exam-btn:disabled{opacity:.55;cursor:not-allowed}
+.exam-start .exam-btn{width:100%;margin-top:20px}.exam-note{background:#eff8f5;border-left:4px solid #4aab94;padding:12px 16px;border-radius:8px;margin-top:18px;line-height:1.6}
+.exam-status{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--exam-line);box-shadow:0 3px 14px #14394b0d}
+.exam-status .line{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:9px 0}.exam-status strong{color:var(--exam-ink)}
+.exam-timer{font:800 21px Manrope,sans-serif;color:var(--exam-ink);font-variant-numeric:tabular-nums}.exam-timer.urgent{color:#b1433a}
+.exam-progress{flex:1;min-width:160px}.exam-progress small{font-size:12px;color:#597481}.exam-track{height:8px;border-radius:999px;background:#dfeaed;overflow:hidden;margin-top:5px}.exam-fill{height:100%;background:#359f8a;transition:width .2s}
+.exam-nav{display:flex;gap:8px;overflow:auto;padding-bottom:10px;scrollbar-width:thin}.exam-nav a{text-decoration:none;flex:none;color:#256c7d;border:1px solid #b9d1da;border-radius:99px;padding:7px 14px;font-size:13px}.exam-nav a:hover{background:#e8f4f4}
+.exam-body{padding:24px 0 70px}.exam-section{margin:0 0 26px;scroll-margin-top:115px}.exam-section-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.exam-section-head h2{font:800 clamp(24px,4vw,35px) Manrope;margin:0;color:#173246}.exam-section-head .meta{margin-left:auto;font-size:13px;color:#597481}
+.exam-pill{display:inline-block;background:#d7eeeb;color:#1c746a;border-radius:7px;padding:5px 9px;font-weight:700;font-size:12px}
+.exam-task{background:white;padding:18px 22px;margin-top:14px;border:1px solid var(--exam-line);border-radius:16px}
+.exam-task h3{margin:0 0 10px;font:800 19px Manrope;color:#1f4257}.exam-task .instructions{font-size:14px;color:#607b85;margin:0 0 16px}
+.exam-q{display:grid;grid-template-columns:36px 1fr;gap:6px;border-top:1px solid #e6eff1;padding:16px 0}.exam-q:first-of-type{border-top:0}
+.exam-n{font:800 13px Manrope;color:#2d7884;padding-top:3px}.exam-q p{margin:0 0 9px;line-height:1.7;color:#243f52}
+.exam-choices{display:grid;gap:7px}.exam-choice{display:flex;align-items:flex-start;gap:11px;border:1.5px solid #d5e3e7;padding:11px 13px;border-radius:11px;cursor:pointer;background:white;line-height:1.5}
+.exam-choice input{width:18px;height:18px;accent-color:#216d88;margin:2px 0 0;flex:none}.exam-choice:has(input:checked){background:#e9f5f4;border-color:#339b8a;box-shadow:inset 0 0 0 1px #339b8a}
+.exam-choice .letter{font-weight:800;color:#386b7e;min-width:19px}.exam-input,.exam-select{background:white;border:1.5px solid #b4cbd2;border-radius:10px;padding:11px 13px;width:min(430px,100%);font:inherit;color:#223e4c}
+.exam-input:focus,.exam-select:focus{outline:3px solid #c9efeb;border-color:#288e84}.exam-q .exam-input{margin-top:7px}
+.exam-passage{background:#fff;border:1px solid #d9e8e8;border-left:5px solid #3c9b8e;padding:clamp(18px,3vw,30px);border-radius:16px;line-height:1.85}
+.exam-passage h3{font:800 24px Manrope;margin:0 0 14px}.exam-passage p{margin:0 0 15px}.exam-passage b.para{color:#168474;margin-right:10px}
+.exam-headings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0}.exam-headings span{background:#eef6f6;border:1px solid #d8e8e6;border-radius:8px;padding:10px;font-size:14px}
+.exam-listen{background:linear-gradient(110deg,#e1f3ef,#eff5fb);padding:20px;border-radius:15px;margin-bottom:16px}.exam-listen h3{font:800 23px Manrope;margin:6px 0}.exam-listen p{margin:0 0 8px;line-height:1.7}
+.exam-final{padding:20px;margin-top:20px;background:#fff;border:1px solid #d5e4e6;border-radius:18px;display:grid;gap:12px}.exam-foot{font-size:13px;color:#68808a;text-align:center;padding:15px}
+.exam-error{color:#a73535;margin:10px 0;min-height:20px}.exam-success{font-size:19px;color:#276b66}
+@media(max-width:770px){.exam-start{grid-template-columns:1fr}.exam-headings{grid-template-columns:1fr}.exam-status .line{gap:9px}.exam-status .exam-btn{padding:8px 11px;min-height:38px;font-size:13px}.exam-timer{font-size:17px}.exam-q{grid-template-columns:27px 1fr}.exam-body{padding-top:12px}}
+@media print{.exam-status,.exam-btn,.exam-back{display:none!important}.exam-section{break-inside:avoid}.exam-choice{border-color:#ddd}.exam-body{padding:0}}
